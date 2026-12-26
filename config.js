@@ -1,3 +1,6 @@
-// Laissez vide pour le mode démo (données sur cet appareil seulement)
-NEXT_PUBLIC_SUPABASE_URL=https://atfuzuohykuqukbpbkmi.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_up3CEYpdeN4_7N1x0CUmFw_dSQdI3p5
+// aji nt3awno — Supabase Configuration
+// Paste your credentials from: Supabase Dashboard -> Project Settings -> API
+window.AJI_CONFIG = {
+  SUPABASE_URL: 'YOUR_SUPABASE_URL',
+  SUPABASE_ANON_KEY: 'YOUR_SUPABASE_ANON_KEY'
+};
