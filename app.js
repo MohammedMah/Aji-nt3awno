@@ -1,29 +1,33 @@
 (function () {
-      // ============================================================
-      // STEP 3: PASTE YOUR SUPABASE PROJECT CREDENTIALS HERE
-      // (Found in Supabase Dashboard -> Project Settings -> API)
-      // ============================================================
+      // Loaded from config.js in the multi-file project, or edited here in the single HTML file
       const DEFAULT_SUPABASE_URL = (window.AJI_CONFIG && window.AJI_CONFIG.SUPABASE_URL) || 'YOUR_SUPABASE_URL';
       const DEFAULT_SUPABASE_ANON_KEY = (window.AJI_CONFIG && window.AJI_CONFIG.SUPABASE_ANON_KEY) || 'YOUR_SUPABASE_ANON_KEY';
 
-      const CONFIG_STORAGE_KEY = 'aji_nt3awno_supabase_cfg_v1';
-      const DEMO_STORAGE_KEY = 'aji_nt3awno_state_v1';
+      const CONFIG_STORAGE_KEY = 'aji_nt3awno_supabase_cfg_v2';
+      const DEMO_STORAGE_KEY = 'aji_nt3awno_career_state_v2';
+      const DEMO_USERS_KEY = 'aji_nt3awno_demo_users_v2';
+      const DEMO_SESSION_KEY = 'aji_nt3awno_demo_session_v2';
 
+      // Strictly professional support categories for finding internships & jobs
       const CATEGORIES = [
-        { id: 'all', label: 'All', icon: 'layout-grid', badge: 'bg-stone-100 text-stone-700' },
-        { id: 'moving', label: 'Moving & Errands', icon: 'package', badge: 'bg-orange-100 text-orange-800' },
-        { id: 'tech', label: 'Repairs & Tech', icon: 'wrench', badge: 'bg-teal-100 text-teal-800' },
-        { id: 'tutoring', label: 'Tutoring & Study', icon: 'book-open', badge: 'bg-indigo-100 text-indigo-800' },
-        { id: 'rides', label: 'Rides & Delivery', icon: 'car', badge: 'bg-sky-100 text-sky-800' },
-        { id: 'borrow', label: 'Borrowing', icon: 'toolbox', badge: 'bg-amber-100 text-amber-800' },
-        { id: 'home', label: 'Home & Garden', icon: 'sprout', badge: 'bg-emerald-100 text-emerald-800' },
-        { id: 'other', label: 'Other', icon: 'sparkles', badge: 'bg-purple-100 text-purple-800' }
+        { id: 'all', label: 'All Support', icon: 'layout-grid', badge: 'bg-slate-100 text-slate-700' },
+        { id: 'referral', label: 'Referral / Intro', icon: 'user-plus', badge: 'bg-blue-100 text-blue-800' },
+        { id: 'internship_lead', label: 'Internship Lead', icon: 'graduation-cap', badge: 'bg-sky-100 text-sky-800' },
+        { id: 'job_lead', label: 'Job Lead', icon: 'briefcase', badge: 'bg-indigo-100 text-indigo-800' },
+        { id: 'cv_review', label: 'CV & Portfolio Review', icon: 'file-text', badge: 'bg-cyan-100 text-cyan-800' },
+        { id: 'interview_prep', label: 'Interview Prep', icon: 'messages-square', badge: 'bg-blue-50 text-blue-700 border border-blue-200' },
+        { id: 'mentorship', label: 'Career Advice', icon: 'compass', badge: 'bg-slate-100 text-blue-900' }
       ];
 
+      const TYPE_META = {
+        internship: { label: 'Internship', badge: 'bg-sky-50 text-sky-700 border border-sky-200', icon: 'graduation-cap' },
+        job: { label: 'Job Search', badge: 'bg-blue-600 text-white', icon: 'briefcase' }
+      };
+
       const URGENCY_META = {
-        urgent: { label: 'Urgent', dot: 'bg-red-500', badge: 'bg-red-50 text-red-700 border-red-200', rank: 3 },
-        soon: { label: 'This week', dot: 'bg-amber-500', badge: 'bg-amber-50 text-amber-800 border-amber-200', rank: 2 },
-        flexible: { label: 'Flexible', dot: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200', rank: 1 }
+        urgent: { label: 'Urgent', dot: 'bg-blue-700', badge: 'bg-blue-50 text-blue-800 border-blue-200', rank: 3 },
+        soon: { label: 'This month', dot: 'bg-sky-500', badge: 'bg-sky-50 text-sky-800 border-sky-200', rank: 2 },
+        flexible: { label: 'Flexible', dot: 'bg-slate-400', badge: 'bg-slate-50 text-slate-700 border-slate-200', rank: 1 }
       };
 
       function hoursAgo(h) {
@@ -32,125 +36,123 @@
 
       const DEFAULT_REQUESTS = [
         {
-          id: 'req-101',
-          title: 'Need a hand moving a sofa to the 3rd floor',
-          category: 'moving',
+          id: 'req-201',
+          requestType: 'internship',
+          title: 'Seeking a 6-month PFE internship in Full-Stack Dev (React / Node)',
+          category: 'referral',
           urgency: 'urgent',
-          description: 'Just moved into a small apartment near Twin Center. I have a 3-seater sofa and two boxes that are too heavy to carry alone. Takes about 20 minutes — mint tea and msemen waiting for anyone who can help!',
-          author: 'Hamza E.',
-          location: 'Maarif, Casablanca',
-          contactMethod: 'whatsapp',
-          contactValue: '+212 661 24 88 19',
+          description: 'Final-year software engineering student in Casablanca. I have built two MERN web apps and a REST API for university projects. Looking for a referral or intro to engineering teams hiring PFE interns starting February.',
+          author: 'Hamza El Amrani',
+          location: 'Casablanca / Hybrid',
+          contactMethod: 'linkedin',
+          contactValue: 'https://linkedin.com/in/hamza-dev-demo',
           status: 'open',
           isMine: false,
           createdAt: hoursAgo(2),
           offers: [
             {
-              id: 'off-1',
-              name: 'Tariq M.',
-              contact: '+212 652 90 11 43',
-              message: 'Salam Hamza! I live two streets away and I am free after 6:30 PM today.',
+              id: 'off-201',
+              name: 'Tariq Mansouri',
+              contact: 'tariq.m.demo@example.com',
+              message: 'Salam Hamza! My team in Casanearshore is opening 2 PFE React spots next week. Send me your CV and GitHub link.',
               isMine: false,
               createdAt: hoursAgo(1)
             }
           ]
         },
         {
-          id: 'req-102',
-          title: 'Can someone lend a cordless drill for one afternoon?',
-          category: 'borrow',
+          id: 'req-202',
+          requestType: 'job',
+          title: 'Could someone review my CV for Junior Financial Analyst roles?',
+          category: 'cv_review',
           urgency: 'soon',
-          description: 'Putting up three floating shelves and a wall mirror. I already have the screws and wall plugs — just need a drill for 2–3 hours this weekend. Happy to leave my ID or a deposit.',
-          author: 'Salma K.',
-          location: 'Bourgogne, Casablanca',
-          contactMethod: 'whatsapp',
-          contactValue: '+212 670 43 12 90',
+          description: 'Recent ENCG graduate applying to banks and Big 4 firms in Casablanca and Rabat. Getting very few callbacks so far — would deeply appreciate a 15-minute review of my CV and cover letter.',
+          author: 'Salma Benali',
+          location: 'Casablanca',
+          contactMethod: 'email',
+          contactValue: 'salma.finance.demo@example.com',
           status: 'open',
           isMine: false,
           createdAt: hoursAgo(5),
           offers: []
         },
         {
-          id: 'req-103',
-          title: 'Help fixing a slow laptop before university exams',
-          category: 'tech',
+          id: 'req-203',
+          requestType: 'job',
+          title: 'Looking for Junior UI/UX Designer job leads (remote or Casa)',
+          category: 'job_lead',
           urgency: 'urgent',
-          description: 'My Windows laptop freezes every time I open PDFs and my browser. Probably needs cleanup or SSD check. I am a 2nd-year economics student and can meet at a café near Oasis station.',
-          author: 'Amina B.',
-          location: 'Oasis, Casablanca',
-          contactMethod: 'email',
-          contactValue: 'amina.benali.demo@example.com',
+          description: '2 years of freelance experience designing SaaS dashboards and mobile apps in Figma. Ready to join a product team full-time. Happy to share my portfolio with anyone who knows of an opening.',
+          author: 'Amina Idrissi',
+          location: 'Casablanca / Remote',
+          contactMethod: 'whatsapp',
+          contactValue: '+212 661 24 88 19',
           status: 'open',
           isMine: false,
-          createdAt: hoursAgo(8),
+          createdAt: hoursAgo(9),
           offers: [
             {
-              id: 'off-2',
-              name: 'Karim L.',
-              contact: 'karim.it.demo@example.com',
-              message: 'I can bring a bootable USB and check your drive health tomorrow afternoon.',
+              id: 'off-202',
+              name: 'Karim Lahlou',
+              contact: 'https://linkedin.com/in/karim-product-demo',
+              message: 'A fintech startup in Maarif just posted for a Junior Product Designer. Let me connect you with their lead on LinkedIn.',
               isMine: false,
               createdAt: hoursAgo(4)
-            },
-            {
-              id: 'off-3',
-              name: 'Nadia O.',
-              contact: '+212 611 77 32 05',
-              message: 'If it just needs a RAM/SSD swap I have spare tools and can help you back up your notes first.',
-              isMine: false,
-              createdAt: hoursAgo(3)
             }
           ]
         },
         {
-          id: 'req-104',
-          title: 'Looking for someone to practice French conversation',
-          category: 'tutoring',
-          urgency: 'flexible',
-          description: 'I have job interviews coming up next month and want to speak French more confidently. If anyone can chat for 45 minutes once or twice a week, I can help you with Python or Excel in return!',
-          author: 'Mehdi R.',
-          location: 'Hay Hassani, Casablanca',
+          id: 'req-204',
+          requestType: 'internship',
+          title: 'Mock interview practice in French for a Data Science stage',
+          category: 'interview_prep',
+          urgency: 'soon',
+          description: 'I have a technical + HR interview next Tuesday for a Data Science internship. Looking for someone experienced in analytics or HR to do a 30-minute practice call and give honest feedback.',
+          author: 'Mehdi Radi',
+          location: 'Rabat / Online',
           contactMethod: 'inapp',
           contactValue: '',
           status: 'open',
           isMine: false,
-          createdAt: hoursAgo(19),
+          createdAt: hoursAgo(18),
           offers: []
         },
         {
-          id: 'req-105',
-          title: 'Ride to Mohammed V Airport early Sunday morning',
-          category: 'rides',
-          urgency: 'soon',
-          description: 'Flight leaves at 8:00 AM so I need to arrive around 6:00 AM. One carry-on bag only. Happy to chip in for fuel or split a taxi with another neighbor heading that way.',
-          author: 'Zineb T.',
-          location: 'Ain Diab, Casablanca',
-          contactMethod: 'whatsapp',
-          contactValue: '+212 645 19 60 72',
+          id: 'req-205',
+          requestType: 'internship',
+          title: 'Need an internship lead in Digital Marketing (4–6 months)',
+          category: 'internship_lead',
+          urgency: 'flexible',
+          description: 'Master 1 marketing student comfortable with Meta Ads, Canva, and SEO basics. Available from March in Casablanca or remote. Any recommendation of welcoming agencies or startups is hugely appreciated!',
+          author: 'Zineb Tazi',
+          location: 'Casablanca',
+          contactMethod: 'linkedin',
+          contactValue: 'https://linkedin.com/in/zineb-mkt-demo',
           status: 'open',
           isMine: false,
-          createdAt: hoursAgo(27),
+          createdAt: hoursAgo(29),
           offers: []
         },
         {
-          id: 'req-106',
-          title: 'Someone to water my balcony plants for 5 days',
-          category: 'home',
+          id: 'req-206',
+          requestType: 'job',
+          title: 'Career advice transitioning from Support to Cloud / DevOps',
+          category: 'mentorship',
           urgency: 'flexible',
-          description: 'Traveling to Marrakech next week to visit family. Just 6 small pots on a ground-floor terrace. Thank you so much to everyone who offered — my neighbor Fatima is already taking care of them!',
-          author: 'Omar S.',
-          location: 'Gauthier, Casablanca',
+          description: 'Working in IT support for 18 months and studying Linux + Docker after work. Thank you to Omar who mapped out a study roadmap and shared a junior cloud opening with me!',
+          author: 'Yassine Chraibi',
+          location: 'Casablanca',
           contactMethod: 'email',
-          contactValue: 'omar.s.demo@example.com',
+          contactValue: 'yassine.cloud.demo@example.com',
           status: 'helped',
           isMine: false,
           createdAt: hoursAgo(48),
           offers: [
             {
-              id: 'off-4',
-              name: 'Fatima Z.',
-              contact: '+212 622 33 44 55',
-              message: 'I live next door and love plants, happy to check on them every two days.',
+              id: 'off-203',
+              name: 'Omar Saidi',
+              contact: 'omar.devops.demo@example.com',
+              message: 'Happy to jump on a 20-minute call and share how I made the same jump two years ago.',
               isMine: false,
               createdAt: hoursAgo(36)
             }
@@ -164,10 +166,11 @@
       let currentUser = null;
       let currentProfile = null;
       let realtimeChannel = null;
-      let authMode = 'login'; // 'login' | 'signup'
+      let authMode = 'login';
 
       // App UI state
       let activeTab = 'all';
+      let activeType = 'all';
       let activeCategory = 'all';
       let activeStatus = 'all';
       let activeSort = 'newest';
@@ -176,28 +179,51 @@
       let pendingDeleteId = null;
       let toastTimer = null;
 
-      function loadDemoState() {
+      function readJson(key, fallback) {
         try {
-          const raw = localStorage.getItem(DEMO_STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed.requests)) return parsed;
-          }
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function writeJson(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
         } catch (e) {}
-        return {
-          requests: JSON.parse(JSON.stringify(DEFAULT_REQUESTS)),
-          lastUserName: ''
-        };
+      }
+
+      function loadDemoState() {
+        const parsed = readJson(DEMO_STORAGE_KEY, null);
+        if (parsed && Array.isArray(parsed.requests)) return parsed;
+        return { requests: JSON.parse(JSON.stringify(DEFAULT_REQUESTS)) };
       }
 
       function saveDemoState() {
-        try {
-          localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
+        writeJson(DEMO_STORAGE_KEY, state);
+      }
+
+      function loadDemoUsers() {
+        return readJson(DEMO_USERS_KEY, []);
+      }
+
+      function saveDemoUsers(users) {
+        writeJson(DEMO_USERS_KEY, users);
+      }
+
+      function loadDemoSession() {
+        return readJson(DEMO_SESSION_KEY, null);
+      }
+
+      function saveDemoSession(user) {
+        if (user) writeJson(DEMO_SESSION_KEY, user);
+        else {
+          try { localStorage.removeItem(DEMO_SESSION_KEY); } catch (e) {}
+        }
       }
 
       function loadSavedConfig() {
-        // Hardcoded constants take priority if edited directly in the HTML file
         if (
           DEFAULT_SUPABASE_URL &&
           !DEFAULT_SUPABASE_URL.includes('YOUR_SUPABASE_URL') &&
@@ -206,26 +232,16 @@
         ) {
           return { url: DEFAULT_SUPABASE_URL, key: DEFAULT_SUPABASE_ANON_KEY };
         }
-        try {
-          const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
-          if (raw) {
-            const cfg = JSON.parse(raw);
-            if (cfg && cfg.url && cfg.key) return cfg;
-          }
-        } catch (e) {}
-        return null;
+        const cfg = readJson(CONFIG_STORAGE_KEY, null);
+        return cfg && cfg.url && cfg.key ? cfg : null;
       }
 
       function saveConfig(url, key) {
-        try {
-          localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify({ url, key }));
-        } catch (e) {}
+        writeJson(CONFIG_STORAGE_KEY, { url, key });
       }
 
       function clearConfig() {
-        try {
-          localStorage.removeItem(CONFIG_STORAGE_KEY);
-        } catch (e) {}
+        try { localStorage.removeItem(CONFIG_STORAGE_KEY); } catch (e) {}
       }
 
       let state = loadDemoState();
@@ -241,7 +257,7 @@
       }
 
       function getCategory(id) {
-        return CATEGORIES.find((c) => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
+        return CATEGORIES.find((c) => c.id === id) || CATEGORIES[1];
       }
 
       function timeAgo(ts) {
@@ -263,19 +279,25 @@
 
       function avatarColor(name) {
         const palette = [
-          'bg-teal-100 text-teal-800',
-          'bg-orange-100 text-orange-800',
+          'bg-blue-100 text-blue-800',
           'bg-sky-100 text-sky-800',
-          'bg-amber-100 text-amber-800',
-          'bg-emerald-100 text-emerald-800',
-          'bg-rose-100 text-rose-800',
-          'bg-indigo-100 text-indigo-800'
+          'bg-indigo-100 text-indigo-800',
+          'bg-cyan-100 text-cyan-800',
+          'bg-blue-700 text-white',
+          'bg-slate-200 text-slate-800'
         ];
         let hash = 0;
         for (let i = 0; i < String(name).length; i++) {
           hash = (hash * 31 + String(name).charCodeAt(i)) % palette.length;
         }
         return palette[hash];
+      }
+
+      function safeUrl(raw) {
+        const trimmed = String(raw || '').trim();
+        if (!trimmed) return '#';
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return 'https://' + trimmed;
       }
 
       function showToast(message) {
@@ -319,27 +341,29 @@
         const authLabel = document.getElementById('authBtnLabel');
 
         if (isLiveMode) {
-          banner.className = 'bg-emerald-50 border-b border-emerald-200/80 text-emerald-950 text-xs';
-          dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
-          text.innerHTML = '<strong>Live · Supabase Connected:</strong> Requests, users, and help offers are synced in real time.';
+          banner.className = 'bg-blue-600 text-white text-xs';
+          dot.className = 'w-2 h-2 rounded-full bg-white shrink-0';
+          text.innerHTML = '<strong>Live · Supabase Connected:</strong> Accounts, job/internship requests, and offers sync in real time.';
           btn.textContent = 'Settings';
-          btn.className = 'font-bold text-emerald-900 underline underline-offset-2 hover:text-brand-teal transition whitespace-nowrap';
+          btn.className = 'font-bold text-white underline underline-offset-2 hover:text-blue-100 transition whitespace-nowrap';
           footerMode.textContent = '· Connected live to Supabase.';
           resetDemoBtn.classList.add('hidden');
           refreshBtn.classList.remove('hidden');
-          authLabel.textContent = currentUser
-            ? (currentProfile?.full_name || currentUser.email.split('@')[0])
-            : 'Sign In';
         } else {
-          banner.className = 'bg-amber-50 border-b border-amber-200/80 text-amber-950 text-xs';
-          dot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
-          text.innerHTML = '<strong>Demo Mode:</strong> Data is saved locally in this browser. Connect your Supabase project to go live.';
+          banner.className = 'bg-brand-blue-soft border-b border-blue-200/80 text-brand-blue-navy text-xs';
+          dot.className = 'w-2 h-2 rounded-full bg-brand-blue shrink-0';
+          text.innerHTML = '<strong>Local Demo Mode:</strong> Accounts and posts are saved in this browser. Connect Supabase to go live.';
           btn.textContent = 'Connect Supabase';
-          btn.className = 'font-bold text-amber-900 underline underline-offset-2 hover:text-brand-terra transition whitespace-nowrap';
-          footerMode.textContent = '· Demo data stored locally in your browser.';
+          btn.className = 'font-bold text-brand-blue underline underline-offset-2 hover:text-brand-blue-navy transition whitespace-nowrap';
+          footerMode.textContent = '· Professional support for internships & jobs.';
           resetDemoBtn.classList.remove('hidden');
           refreshBtn.classList.add('hidden');
-          authLabel.textContent = currentUser ? currentUser.full_name : 'Sign In (Demo)';
+        }
+
+        if (currentUser) {
+          authLabel.textContent = currentProfile?.full_name || currentUser.email.split('@')[0];
+        } else {
+          authLabel.textContent = 'Sign In';
         }
       }
 
@@ -351,26 +375,21 @@
           throw new Error('Supabase client library failed to load. Check your internet connection.');
         }
         const client = window.supabase.createClient(url.trim(), key.trim());
-        // Quick connectivity check against public requests table
         const { error } = await client.from('requests').select('id').limit(1);
         if (error) {
-          throw new Error(error.message || 'Could not query the "requests" table. Make sure you ran the SQL schema first.');
+          throw new Error(error.message || 'Could not query the "requests" table. Make sure you ran schema.sql first.');
         }
         sb = client;
         isLiveMode = true;
 
-        // Load existing auth session
         const { data: sessionData } = await sb.auth.getSession();
         currentUser = sessionData?.session?.user || null;
         if (currentUser) await loadUserProfile();
 
         sb.auth.onAuthStateChange(async (_event, session) => {
           currentUser = session?.user || null;
-          if (currentUser) {
-            await loadUserProfile();
-          } else {
-            currentProfile = null;
-          }
+          if (currentUser) await loadUserProfile();
+          else currentProfile = null;
           await fetchRequestsFromSupabase();
           updateConnectionBanner();
           render();
@@ -384,11 +403,7 @@
 
       async function loadUserProfile() {
         if (!sb || !currentUser) return;
-        const { data } = await sb
-          .from('profiles')
-          .select('*')
-          .eq('id', currentUser.id)
-          .maybeSingle();
+        const { data } = await sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
         if (data) {
           currentProfile = data;
         } else {
@@ -407,13 +422,9 @@
           try { sb.removeChannel(realtimeChannel); } catch (e) {}
         }
         realtimeChannel = sb
-          .channel('aji-nt3awno-live')
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'requests' }, () => {
-            fetchRequestsFromSupabase();
-          })
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'offers' }, () => {
-            fetchRequestsFromSupabase();
-          })
+          .channel('aji-nt3awno-career-live')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'requests' }, fetchRequestsFromSupabase)
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'offers' }, fetchRequestsFromSupabase)
           .subscribe();
       }
 
@@ -422,7 +433,7 @@
         const offers = (row.offers || [])
           .map((o) => ({
             id: o.id,
-            name: o.profiles?.full_name || 'Neighbor',
+            name: o.profiles?.full_name || 'Community Member',
             contact: o.contact || '',
             message: o.message || '',
             userId: o.user_id,
@@ -434,6 +445,7 @@
         return {
           id: row.id,
           userId: row.user_id,
+          requestType: row.request_type || 'job',
           title: row.title,
           category: row.category,
           urgency: row.urgency,
@@ -457,7 +469,7 @@
           const { data, error } = await sb
             .from('requests')
             .select(`
-              id, user_id, title, category, urgency, description, location,
+              id, user_id, request_type, title, category, urgency, description, location,
               contact_method, contact_value, status, created_at,
               profiles:user_id ( full_name ),
               offers ( id, user_id, message, contact, created_at, profiles:user_id ( full_name ) )
@@ -485,25 +497,58 @@
         }
         sb = null;
         isLiveMode = false;
-        currentUser = null;
-        currentProfile = null;
         clearConfig();
         state = loadDemoState();
+        restoreDemoSession();
         updateConnectionBanner();
         render();
-        showToast('Switched back to Demo Mode.');
+        showToast('Switched back to Local Demo Mode.');
+      }
+
+      function restoreDemoSession() {
+        const sess = loadDemoSession();
+        if (sess && sess.email) {
+          currentUser = sess;
+          currentProfile = {
+            id: sess.id,
+            full_name: sess.full_name,
+            neighborhood: sess.neighborhood || '',
+            phone: sess.phone || ''
+          };
+        } else {
+          currentUser = null;
+          currentProfile = null;
+        }
+      }
+
+      function isRequestMine(req) {
+        if (isLiveMode) return req.isMine;
+        return Boolean(currentUser && (req.userId === currentUser.id || req.isMine));
+      }
+
+      function isOfferMine(off) {
+        if (isLiveMode) return off.isMine;
+        return Boolean(currentUser && (off.userId === currentUser.id || off.isMine));
       }
 
       // Filtering & sorting
       function getFilteredRequests() {
         const q = searchQuery.trim().toLowerCase();
         const filtered = state.requests.filter((req) => {
-          if (activeTab === 'mine' && !req.isMine) return false;
-          if (activeTab === 'offers' && !req.offers.some((o) => o.isMine)) return false;
+          if (activeTab === 'mine' && !isRequestMine(req)) return false;
+          if (activeTab === 'offers' && !req.offers.some((o) => isOfferMine(o))) return false;
+          if (activeType !== 'all' && req.requestType !== activeType) return false;
           if (activeCategory !== 'all' && req.category !== activeCategory) return false;
           if (activeStatus !== 'all' && req.status !== activeStatus) return false;
           if (q) {
-            const hay = [req.title, req.description, req.location, req.author, getCategory(req.category).label].join(' ').toLowerCase();
+            const hay = [
+              req.title,
+              req.description,
+              req.location,
+              req.author,
+              req.requestType,
+              getCategory(req.category).label
+            ].join(' ').toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -529,8 +574,8 @@
         container.innerHTML = CATEGORIES.map((cat) => {
           const isActive = activeCategory === cat.id;
           const cls = isActive
-            ? 'bg-brand-teal text-white border-brand-teal shadow-sm'
-            : 'bg-white text-brand-ink border-stone-200 hover:bg-brand-sand';
+            ? 'bg-brand-blue text-white border-brand-blue shadow-sm'
+            : 'bg-white text-brand-blue-navy border-blue-100 hover:bg-brand-blue-soft';
           return `
             <button type="button" data-cat="${cat.id}" class="cat-chip shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${cls}">
               <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
@@ -556,8 +601,8 @@
 
       function updateStatsAndBadges() {
         const total = state.requests.length;
-        const mine = state.requests.filter((r) => r.isMine).length;
-        const myOffers = state.requests.filter((r) => r.offers.some((o) => o.isMine)).length;
+        const mine = state.requests.filter((r) => isRequestMine(r)).length;
+        const myOffers = state.requests.filter((r) => r.offers.some((o) => isOfferMine(o))).length;
         const openCount = state.requests.filter((r) => r.status === 'open').length;
         const helpedCount = state.requests.filter((r) => r.status === 'helped').length;
         const totalOffers = state.requests.reduce((acc, r) => acc + r.offers.length, 0);
@@ -576,11 +621,11 @@
         document.querySelectorAll('.nav-tab').forEach((btn) => {
           const isActive = btn.getAttribute('data-tab') === activeTab;
           if (isActive) {
-            btn.classList.add('bg-white', 'text-brand-teal', 'shadow-sm');
-            btn.classList.remove('text-brand-muted', 'hover:text-brand-ink');
+            btn.classList.add('bg-white', 'text-brand-blue', 'shadow-sm');
+            btn.classList.remove('text-brand-muted', 'hover:text-brand-blue-navy');
           } else {
-            btn.classList.remove('bg-white', 'text-brand-teal', 'shadow-sm');
-            btn.classList.add('text-brand-muted', 'hover:text-brand-ink');
+            btn.classList.remove('bg-white', 'text-brand-blue', 'shadow-sm');
+            btn.classList.add('text-brand-muted', 'hover:text-brand-blue-navy');
           }
         });
 
@@ -589,14 +634,14 @@
         const heading = document.getElementById('feedHeading');
         const subheading = document.getElementById('feedSubheading');
         if (activeTab === 'all') {
-          heading.textContent = 'Public Help Board';
-          subheading.textContent = 'Visible to everyone in the community. Pick any request to contact the requester and help out.';
+          heading.textContent = 'Public Career Support Board';
+          subheading.textContent = 'Requests are strictly for finding an internship or a job. Contact anyone you can refer, review, or guide.';
         } else if (activeTab === 'mine') {
-          heading.textContent = 'My Help Requests';
-          subheading.textContent = 'Track offers from neighbors, mark requests as helped, or remove posts you no longer need.';
+          heading.textContent = 'My Career Support Requests';
+          subheading.textContent = 'Manage your internship or job search posts and review offers from helpers.';
         } else {
-          heading.textContent = 'Requests I Offered to Help';
-          subheading.textContent = 'All public requests where you sent a contact message to the requester.';
+          heading.textContent = 'People I Offered to Support';
+          subheading.textContent = 'All job and internship requests where you reached out to help.';
         }
       }
 
@@ -613,18 +658,18 @@
           empty.classList.remove('hidden');
           const emptyTitle = document.getElementById('emptyTitle');
           const emptyDesc = document.getElementById('emptyDesc');
-          if (activeTab === 'mine' && isLiveMode && !currentUser) {
+          if (activeTab === 'mine' && !currentUser) {
             emptyTitle.textContent = 'Sign in to view your requests';
-            emptyDesc.textContent = 'Log in or create an account to post help requests and manage them from anywhere.';
-          } else if (activeTab === 'mine' && state.requests.every((r) => !r.isMine)) {
+            emptyDesc.textContent = 'Log in or create an account to post internship/job support requests and manage them.';
+          } else if (activeTab === 'mine' && state.requests.every((r) => !isRequestMine(r))) {
             emptyTitle.textContent = "You haven't posted a request yet";
-            emptyDesc.textContent = 'Need a hand with something? Post it so everyone in the community can see it and contact you.';
-          } else if (activeTab === 'offers' && state.requests.every((r) => !r.offers.some((o) => o.isMine))) {
-            emptyTitle.textContent = "You haven't offered help yet";
-            emptyDesc.textContent = 'Browse the Public Board and click "I Can Help" on any request to reach out.';
+            emptyDesc.textContent = 'Looking for an internship or a job? Post your request so the community can support you.';
+          } else if (activeTab === 'offers' && state.requests.every((r) => !r.offers.some((o) => isOfferMine(o)))) {
+            emptyTitle.textContent = "You haven't offered support yet";
+            emptyDesc.textContent = 'Browse the Public Board and click "Offer Support" on any request to help someone land a role.';
           } else {
-            emptyTitle.textContent = 'No matching help requests';
-            emptyDesc.textContent = 'Try clearing your filters or be the first to post a request for help.';
+            emptyTitle.textContent = 'No matching career requests';
+            emptyDesc.textContent = 'Try clearing your filters or post a new internship or job search request.';
           }
           return;
         }
@@ -632,30 +677,38 @@
         empty.classList.add('hidden');
         grid.innerHTML = list.map((req) => {
           const cat = getCategory(req.category);
+          const typeInfo = TYPE_META[req.requestType] || TYPE_META.job;
           const urg = URGENCY_META[req.urgency] || URGENCY_META.soon;
           const isHelped = req.status === 'helped';
+          const mine = isRequestMine(req);
           const offerCount = req.offers.length;
-          const hasMyOffer = req.offers.some((o) => o.isMine);
+          const hasMyOffer = req.offers.some((o) => isOfferMine(o));
 
           return `
-            <article class="bg-white rounded-2xl border ${isHelped ? 'border-stone-200/70 opacity-85' : 'border-stone-200/90'} p-5 flex flex-col justify-between gap-4 card-hover">
+            <article class="bg-white rounded-2xl border ${isHelped ? 'border-blue-100/80 opacity-85' : 'border-blue-100'} p-5 flex flex-col justify-between gap-4 card-hover">
               <div class="space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold ${cat.badge}">
-                    <i data-lucide="${cat.icon}" class="w-3 h-3"></i>
-                    ${escapeHtml(cat.label)}
-                  </span>
-                  <div class="flex items-center gap-1.5">
-                    ${req.isMine ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900">Yours</span>' : ''}
+                <!-- Opportunity Type & Status -->
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${typeInfo.badge}">
+                      <i data-lucide="${typeInfo.icon}" class="w-3 h-3"></i>
+                      ${typeInfo.label}
+                    </span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${cat.badge}">
+                      ${escapeHtml(cat.label)}
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    ${mine ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-brand-blue-navy">Yours</span>' : ''}
                     ${isHelped
-                      ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800"><i data-lucide="check" class="w-3 h-3"></i>Helped</span>'
+                      ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-600 text-white"><i data-lucide="check" class="w-3 h-3"></i>Supported</span>'
                       : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${urg.badge}"><span class="w-1.5 h-1.5 rounded-full ${urg.dot}"></span>${urg.label}</span>`
                     }
                   </div>
                 </div>
 
                 <div>
-                  <h3 class="font-bold text-[15px] text-brand-ink leading-snug line-clamp-2">${escapeHtml(req.title)}</h3>
+                  <h3 class="font-bold text-[15px] text-brand-blue-navy leading-snug line-clamp-2">${escapeHtml(req.title)}</h3>
                   <p class="mt-1.5 text-sm text-brand-muted leading-relaxed line-clamp-3">${escapeHtml(req.description)}</p>
                 </div>
 
@@ -664,9 +717,9 @@
                     ${escapeHtml(initials(req.author))}
                   </div>
                   <div class="min-w-0 flex-1">
-                    <div class="text-xs font-semibold text-brand-ink truncate">${escapeHtml(req.author)}</div>
+                    <div class="text-xs font-semibold text-brand-blue-navy truncate">${escapeHtml(req.author)}</div>
                     <div class="text-[11px] text-brand-muted flex items-center gap-1 truncate">
-                      <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i>
+                      <i data-lucide="map-pin" class="w-3 h-3 shrink-0 text-brand-blue"></i>
                       <span class="truncate">${escapeHtml(req.location)}</span>
                       <span>·</span>
                       <span class="shrink-0">${timeAgo(req.createdAt)}</span>
@@ -675,23 +728,23 @@
                 </div>
               </div>
 
-              <div class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+              <div class="pt-3 border-t border-blue-50 flex items-center justify-between gap-2">
                 <div class="text-xs font-medium text-brand-muted flex items-center gap-1">
-                  <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                  <i data-lucide="users" class="w-3.5 h-3.5 text-brand-blue"></i>
                   <span>${offerCount} ${offerCount === 1 ? 'offer' : 'offers'}</span>
-                  ${hasMyOffer ? '<span class="text-brand-teal font-semibold">· You offered</span>' : ''}
+                  ${hasMyOffer ? '<span class="text-brand-blue font-semibold">· Sent</span>' : ''}
                 </div>
                 <button
                   type="button"
                   data-open-id="${escapeHtml(req.id)}"
                   class="btn-open-detail inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
-                    isHelped || req.isMine
-                      ? 'bg-brand-sand hover:bg-brand-sand-dark text-brand-ink border border-stone-200'
-                      : 'bg-brand-teal hover:bg-brand-teal-dark text-white shadow-sm'
+                    isHelped || mine
+                      ? 'bg-brand-blue-soft hover:bg-blue-100 text-brand-blue-navy border border-blue-200'
+                      : 'bg-brand-blue hover:bg-brand-blue-hover text-white shadow-sm'
                   }"
                 >
-                  <i data-lucide="${isHelped || req.isMine ? 'eye' : 'message-circle'}" class="w-3.5 h-3.5"></i>
-                  <span>${isHelped ? 'View Details' : req.isMine ? 'Manage' : 'I Can Help'}</span>
+                  <i data-lucide="${isHelped || mine ? 'eye' : 'handshake'}" class="w-3.5 h-3.5"></i>
+                  <span>${isHelped ? 'View Details' : mine ? 'Manage' : 'Offer Support'}</span>
                 </button>
               </div>
             </article>
@@ -699,9 +752,7 @@
         }).join('');
 
         grid.querySelectorAll('.btn-open-detail').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            openDetailModal(btn.getAttribute('data-open-id'));
-          });
+          btn.addEventListener('click', () => openDetailModal(btn.getAttribute('data-open-id')));
         });
       }
 
@@ -756,23 +807,30 @@
       }
 
       // ============================================================
-      // AUTH MODAL
+      // AUTH MODAL (works in BOTH Supabase Live & Local Demo Mode!)
       // ============================================================
       function setAuthMode(mode) {
         authMode = mode;
         const isSignup = mode === 'signup';
         document.getElementById('tabAuthLogin').className = !isSignup
-          ? 'py-1.5 rounded-lg text-sm font-semibold transition bg-white text-brand-teal shadow-sm'
-          : 'py-1.5 rounded-lg text-sm font-semibold transition text-brand-muted hover:text-brand-ink';
+          ? 'py-1.5 rounded-lg text-sm font-semibold transition bg-white text-brand-blue shadow-sm'
+          : 'py-1.5 rounded-lg text-sm font-semibold transition text-brand-muted hover:text-brand-blue-navy';
         document.getElementById('tabAuthSignup').className = isSignup
-          ? 'py-1.5 rounded-lg text-sm font-semibold transition bg-white text-brand-teal shadow-sm'
-          : 'py-1.5 rounded-lg text-sm font-semibold transition text-brand-muted hover:text-brand-ink';
+          ? 'py-1.5 rounded-lg text-sm font-semibold transition bg-white text-brand-blue shadow-sm'
+          : 'py-1.5 rounded-lg text-sm font-semibold transition text-brand-muted hover:text-brand-blue-navy';
         document.getElementById('authNameWrap').classList.toggle('hidden', !isSignup);
         document.getElementById('authExtraWrap').classList.toggle('hidden', !isSignup);
         document.getElementById('authFullName').required = isSignup;
         document.getElementById('btnAuthSubmit').textContent = isSignup ? 'Create Account' : 'Log In';
         document.getElementById('authModalTitle').textContent = isSignup ? 'Create Account' : 'Sign In';
         document.getElementById('authMessage').classList.add('hidden');
+
+        const hintEl = document.getElementById('authModeHint');
+        if (isLiveMode) {
+          hintEl.textContent = 'Authenticated securely via Supabase Auth.';
+        } else {
+          hintEl.textContent = 'Demo Mode: Your account is saved locally in your browser so you can test sign-up, login, posting, and offers right away.';
+        }
       }
 
       function showAuthMessage(msg, isError) {
@@ -780,21 +838,18 @@
         el.textContent = msg;
         el.className = isError
           ? 'text-xs font-medium rounded-xl px-3.5 py-2.5 border text-red-700 bg-red-50 border-red-200'
-          : 'text-xs font-medium rounded-xl px-3.5 py-2.5 border text-emerald-800 bg-emerald-50 border-emerald-200';
+          : 'text-xs font-medium rounded-xl px-3.5 py-2.5 border text-blue-800 bg-blue-50 border-blue-200';
       }
 
       function openAuthModal(defaultMode) {
-        if (!isLiveMode) {
-          openConnectModal();
-          showToast('Connect Supabase first to enable real user accounts.');
-          return;
-        }
         const signedIn = Boolean(currentUser);
         document.getElementById('authSignedOutView').classList.toggle('hidden', signedIn);
         document.getElementById('authSignedInView').classList.toggle('hidden', !signedIn);
         if (signedIn) {
           document.getElementById('authModalTitle').textContent = 'Your Account';
-          document.getElementById('authModalSub').textContent = 'Signed in to aji nt3awno.';
+          document.getElementById('authModalSub').textContent = isLiveMode
+            ? 'Signed in live via Supabase.'
+            : 'Signed in locally (Demo Mode).';
           const displayName = currentProfile?.full_name || currentUser.email.split('@')[0];
           document.getElementById('accountAvatar').textContent = initials(displayName);
           document.getElementById('accountName').textContent = displayName;
@@ -802,7 +857,7 @@
           const metaParts = [currentProfile?.neighborhood, currentProfile?.phone].filter(Boolean);
           document.getElementById('accountMeta').textContent = metaParts.join(' · ') || 'Community member';
         } else {
-          document.getElementById('authModalSub').textContent = 'Access your account to post requests and contact helpers.';
+          document.getElementById('authModalSub').textContent = 'Create a free account to post requests and connect with mentors.';
           setAuthMode(defaultMode || 'login');
         }
         document.getElementById('authModal').classList.remove('hidden');
@@ -815,10 +870,21 @@
         document.body.style.overflow = '';
       }
 
+      async function handleGoogleAuth() {
+        if (isLiveMode && sb) {
+          const { error } = await sb.auth.signInWithOAuth({
+            provider: 'google',
+            options: { redirectTo: window.location.origin }
+          });
+          if (error) showAuthMessage(error.message || 'Google sign-in failed.', true);
+        } else {
+          showAuthMessage('Google OAuth requires connecting Supabase in Database settings. Use email/password above to test Demo Mode.', false);
+        }
+      }
+
       async function handleAuthSubmit(e) {
         e.preventDefault();
-        if (!sb) return;
-        const email = document.getElementById('authEmail').value.trim();
+        const email = document.getElementById('authEmail').value.trim().toLowerCase();
         const password = document.getElementById('authPassword').value;
         const fullName = document.getElementById('authFullName').value.trim();
         const neighborhood = document.getElementById('authNeighborhood').value.trim();
@@ -829,47 +895,86 @@
         document.getElementById('authMessage').classList.add('hidden');
 
         try {
-          if (authMode === 'signup') {
-            const { data, error } = await sb.auth.signUp({
-              email,
-              password,
-              options: { data: { full_name: fullName, neighborhood, phone } }
-            });
-            if (error) throw error;
-            if (data.user && data.session) {
-              await sb.from('profiles').upsert({
-                id: data.user.id,
-                full_name: fullName,
-                neighborhood: neighborhood || null,
-                phone: phone || null
+          if (isLiveMode && sb) {
+            if (authMode === 'signup') {
+              const { data, error } = await sb.auth.signUp({
+                email,
+                password,
+                options: { data: { full_name: fullName, neighborhood, phone } }
               });
+              if (error) throw error;
+              if (data.user && data.session) {
+                await sb.from('profiles').upsert({
+                  id: data.user.id,
+                  full_name: fullName,
+                  neighborhood: neighborhood || null,
+                  phone: phone || null
+                });
+                currentUser = data.user;
+                await loadUserProfile();
+                closeAuthModal();
+                updateConnectionBanner();
+                await fetchRequestsFromSupabase();
+                showToast('Welcome to aji nt3awno, ' + fullName + '!');
+              } else {
+                showAuthMessage('Account created! Please check your email to confirm your address, then log in.', false);
+              }
+            } else {
+              const { data, error } = await sb.auth.signInWithPassword({ email, password });
+              if (error) throw error;
               currentUser = data.user;
               await loadUserProfile();
+              if (currentUser && currentProfile) {
+                await sb.from('profiles').upsert({
+                  id: currentUser.id,
+                  full_name: currentProfile.full_name,
+                  neighborhood: currentProfile.neighborhood || null,
+                  phone: currentProfile.phone || null
+                });
+              }
               closeAuthModal();
               updateConnectionBanner();
               await fetchRequestsFromSupabase();
-              showToast('Welcome to aji nt3awno, ' + fullName + '!');
-            } else {
-              showAuthMessage('Account created! Please check your email to confirm your address, then log in.', false);
+              showToast('Welcome back!');
             }
           } else {
-            const { data, error } = await sb.auth.signInWithPassword({ email, password });
-            if (error) throw error;
-            currentUser = data.user;
-            // Ensure profile row exists
-            await loadUserProfile();
-            if (currentUser && currentProfile) {
-              await sb.from('profiles').upsert({
-                id: currentUser.id,
-                full_name: currentProfile.full_name,
-                neighborhood: currentProfile.neighborhood || null,
-                phone: currentProfile.phone || null
-              });
+            // Local Demo Mode authentication
+            const users = loadDemoUsers();
+            if (authMode === 'signup') {
+              if (!fullName) throw new Error('Please enter your full name.');
+              if (users.some((u) => u.email === email)) {
+                throw new Error('An account with this email already exists. Try logging in.');
+              }
+              const newUser = {
+                id: 'demo-user-' + Date.now(),
+                email,
+                password,
+                full_name: fullName,
+                neighborhood,
+                phone
+              };
+              users.push(newUser);
+              saveDemoUsers(users);
+              const { password: _pw, ...safeUser } = newUser;
+              saveDemoSession(safeUser);
+              restoreDemoSession();
+              closeAuthModal();
+              updateConnectionBanner();
+              render();
+              showToast('Welcome to aji nt3awno, ' + fullName + '!');
+            } else {
+              const found = users.find((u) => u.email === email && u.password === password);
+              if (!found) {
+                throw new Error('Invalid email or password. Switch to "Create Account" if you are new.');
+              }
+              const { password: _pw, ...safeUser } = found;
+              saveDemoSession(safeUser);
+              restoreDemoSession();
+              closeAuthModal();
+              updateConnectionBanner();
+              render();
+              showToast('Welcome back, ' + safeUser.full_name + '!');
             }
-            closeAuthModal();
-            updateConnectionBanner();
-            await fetchRequestsFromSupabase();
-            showToast('Welcome back!');
           }
           document.getElementById('authForm').reset();
         } catch (err) {
@@ -880,15 +985,19 @@
       }
 
       async function handleSignOut() {
-        if (sb) {
+        if (isLiveMode && sb) {
           await sb.auth.signOut();
+          currentUser = null;
+          currentProfile = null;
+          await fetchRequestsFromSupabase();
+        } else {
+          saveDemoSession(null);
+          currentUser = null;
+          currentProfile = null;
         }
-        currentUser = null;
-        currentProfile = null;
         closeAuthModal();
         updateConnectionBanner();
-        if (isLiveMode) await fetchRequestsFromSupabase();
-        else render();
+        render();
         showToast('Signed out.');
       }
 
@@ -906,7 +1015,11 @@
         } else {
           wrap.classList.remove('hidden');
           input.required = true;
-          if (method === 'whatsapp') {
+          if (method === 'linkedin') {
+            label.textContent = 'LinkedIn / Portfolio URL *';
+            input.placeholder = 'https://linkedin.com/in/yourname';
+            input.type = 'text';
+          } else if (method === 'whatsapp') {
             label.textContent = 'Phone / WhatsApp Number *';
             input.placeholder = '+212 6XX XX XX XX';
             input.type = 'text';
@@ -919,30 +1032,24 @@
       }
 
       function openPostModal() {
-        if (isLiveMode && !currentUser) {
+        if (!currentUser) {
           openAuthModal('login');
-          showToast('Please sign in first to post a help request.');
+          showToast('Please sign in first to post a career support request.');
           return;
         }
         document.getElementById('postFormError').classList.add('hidden');
         const nameInput = document.getElementById('reqName');
         const locInput = document.getElementById('reqLocation');
-        const contactInput = document.getElementById('reqContactValue');
 
-        if (isLiveMode && currentProfile) {
-          nameInput.value = currentProfile.full_name || '';
-          nameInput.readOnly = true;
-          if (!locInput.value && currentProfile.neighborhood) locInput.value = currentProfile.neighborhood;
-          if (!contactInput.value && currentProfile.phone) contactInput.value = currentProfile.phone;
-        } else {
-          nameInput.readOnly = false;
-          if (state.lastUserName && !nameInput.value) nameInput.value = state.lastUserName;
-        }
+        nameInput.value = currentProfile?.full_name || currentUser.email.split('@')[0];
+        nameInput.readOnly = true;
+        if (!locInput.value && currentProfile?.neighborhood) locInput.value = currentProfile.neighborhood;
 
         syncContactFieldVisibility();
         document.getElementById('postModal').classList.remove('hidden');
         document.body.style.overflow = 'hidden';
         setTimeout(() => document.getElementById('reqTitle').focus(), 50);
+        if (window.lucide) lucide.createIcons();
       }
 
       function closePostModal() {
@@ -952,6 +1059,11 @@
 
       async function handlePostSubmit(e) {
         e.preventDefault();
+        if (!currentUser) {
+          openAuthModal('login');
+          return;
+        }
+        const requestType = document.querySelector('input[name="reqType"]:checked')?.value || 'internship';
         const title = document.getElementById('reqTitle').value.trim();
         const category = document.getElementById('reqCategory').value;
         const urgency = document.getElementById('reqUrgency').value;
@@ -972,9 +1084,10 @@
         btn.disabled = true;
 
         try {
-          if (isLiveMode && sb && currentUser) {
+          if (isLiveMode && sb) {
             const { error } = await sb.from('requests').insert({
               user_id: currentUser.id,
+              request_type: requestType,
               title,
               category,
               urgency,
@@ -989,6 +1102,8 @@
           } else {
             state.requests.unshift({
               id: 'req-' + Date.now(),
+              userId: currentUser.id,
+              requestType,
               title,
               category,
               urgency,
@@ -1002,23 +1117,24 @@
               createdAt: Date.now(),
               offers: []
             });
-            state.lastUserName = author;
-            saveState();
+            saveDemoState();
           }
 
           document.getElementById('postForm').reset();
           closePostModal();
 
           activeTab = 'all';
+          activeType = 'all';
           activeCategory = 'all';
           activeStatus = 'all';
           searchQuery = '';
           document.getElementById('searchInput').value = '';
           document.getElementById('btnClearSearch').classList.add('hidden');
+          document.getElementById('typeFilter').value = 'all';
           document.getElementById('statusFilter').value = 'all';
 
           render();
-          showToast('Your help request is now live on the public board!');
+          showToast('Your career support request is now live!');
         } catch (err) {
           errEl.textContent = err.message || 'Could not publish request.';
           errEl.classList.remove('hidden');
@@ -1038,15 +1154,12 @@
 
         const offerNameInput = document.getElementById('offerName');
         const offerContactInput = document.getElementById('offerContact');
-        if (isLiveMode && currentProfile) {
-          offerNameInput.value = currentProfile.full_name || '';
+        if (currentUser) {
+          offerNameInput.value = currentProfile?.full_name || currentUser.email.split('@')[0];
           offerNameInput.readOnly = true;
-          if (!offerContactInput.value && (currentProfile.phone || currentUser?.email)) {
-            offerContactInput.value = currentProfile.phone || currentUser.email;
+          if (!offerContactInput.value) {
+            offerContactInput.value = currentProfile?.phone || currentUser.email;
           }
-        } else {
-          offerNameInput.readOnly = false;
-          if (state.lastUserName && !offerNameInput.value) offerNameInput.value = state.lastUserName;
         }
 
         document.getElementById('detailModal').classList.remove('hidden');
@@ -1062,24 +1175,29 @@
 
       function renderDetailContent(req) {
         const cat = getCategory(req.category);
+        const typeInfo = TYPE_META[req.requestType] || TYPE_META.job;
         const urg = URGENCY_META[req.urgency] || URGENCY_META.soon;
         const isHelped = req.status === 'helped';
+        const mine = isRequestMine(req);
 
         document.getElementById('detailBadges').innerHTML = `
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${typeInfo.badge}">
+            <i data-lucide="${typeInfo.icon}" class="w-3 h-3"></i>
+            ${typeInfo.label}
+          </span>
           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${cat.badge}">
-            <i data-lucide="${cat.icon}" class="w-3 h-3"></i>
             ${escapeHtml(cat.label)}
           </span>
           ${isHelped
-            ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800"><i data-lucide="check" class="w-3 h-3"></i>Helped</span>'
+            ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-600 text-white"><i data-lucide="check" class="w-3 h-3"></i>Supported</span>'
             : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${urg.badge}"><span class="w-1.5 h-1.5 rounded-full ${urg.dot}"></span>${urg.label}</span>`
           }
         `;
 
         document.getElementById('detailTitle').textContent = req.title;
         document.getElementById('detailMeta').innerHTML = `
-          <span class="inline-flex items-center gap-1 font-medium text-brand-ink"><i data-lucide="user" class="w-3.5 h-3.5 text-brand-muted"></i>${escapeHtml(req.author)}</span>
-          <span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>${escapeHtml(req.location)}</span>
+          <span class="inline-flex items-center gap-1 font-medium text-brand-blue-navy"><i data-lucide="user" class="w-3.5 h-3.5 text-brand-blue"></i>${escapeHtml(req.author)}</span>
+          <span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-blue"></i>${escapeHtml(req.location)}</span>
           <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i>Posted ${timeAgo(req.createdAt)}</span>
         `;
         document.getElementById('detailDesc').textContent = req.description;
@@ -1087,15 +1205,27 @@
 
         const contactBadge = document.getElementById('detailContactTypeBadge');
         const contactBox = document.getElementById('detailContactDirect');
-        if (req.contactMethod === 'whatsapp' && req.contactValue) {
+        if (req.contactMethod === 'linkedin' && req.contactValue) {
+          contactBadge.textContent = 'LinkedIn / Portfolio';
+          contactBox.innerHTML = `
+            <span class="text-xs sm:text-sm font-semibold text-brand-blue-navy bg-white border border-blue-200 px-3 py-1.5 rounded-xl break-all">${escapeHtml(req.contactValue)}</span>
+            <button type="button" id="btnCopyContact" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-white hover:bg-blue-50 text-brand-blue-navy border border-blue-200 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>Copy
+            </button>
+            <a href="${escapeHtml(safeUrl(req.contactValue))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white transition">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>Open Profile
+            </a>
+          `;
+          document.getElementById('btnCopyContact').addEventListener('click', () => copyToClipboard(req.contactValue, 'Profile link'));
+        } else if (req.contactMethod === 'whatsapp' && req.contactValue) {
           const waDigits = req.contactValue.replace(/[^\d]/g, '');
           contactBadge.textContent = 'WhatsApp / Phone';
           contactBox.innerHTML = `
-            <span class="text-sm font-bold text-brand-ink bg-white border border-stone-200 px-3 py-1.5 rounded-xl">${escapeHtml(req.contactValue)}</span>
-            <button type="button" id="btnCopyContact" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-brand-ink border border-stone-200 transition">
+            <span class="text-sm font-bold text-brand-blue-navy bg-white border border-blue-200 px-3 py-1.5 rounded-xl">${escapeHtml(req.contactValue)}</span>
+            <button type="button" id="btnCopyContact" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-white hover:bg-blue-50 text-brand-blue-navy border border-blue-200 transition">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>Copy
             </button>
-            <a href="https://wa.me/${encodeURIComponent(waDigits)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition">
+            <a href="https://wa.me/${encodeURIComponent(waDigits)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white transition">
               <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>Open WhatsApp
             </a>
           `;
@@ -1103,53 +1233,53 @@
         } else if (req.contactMethod === 'email' && req.contactValue) {
           contactBadge.textContent = 'Email';
           contactBox.innerHTML = `
-            <span class="text-sm font-bold text-brand-ink bg-white border border-stone-200 px-3 py-1.5 rounded-xl break-all">${escapeHtml(req.contactValue)}</span>
-            <button type="button" id="btnCopyContact" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-brand-ink border border-stone-200 transition">
+            <span class="text-sm font-bold text-brand-blue-navy bg-white border border-blue-200 px-3 py-1.5 rounded-xl break-all">${escapeHtml(req.contactValue)}</span>
+            <button type="button" id="btnCopyContact" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-white hover:bg-blue-50 text-brand-blue-navy border border-blue-200 transition">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>Copy
             </button>
-            <a href="mailto:${encodeURIComponent(req.contactValue)}?subject=${encodeURIComponent('aji nt3awno: ' + req.title)}" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-brand-teal hover:bg-brand-teal-dark text-white transition">
+            <a href="mailto:${encodeURIComponent(req.contactValue)}?subject=${encodeURIComponent('aji nt3awno: ' + req.title)}" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white transition">
               <i data-lucide="mail" class="w-3.5 h-3.5"></i>Send Email
             </a>
           `;
           document.getElementById('btnCopyContact').addEventListener('click', () => copyToClipboard(req.contactValue, 'Email address'));
         } else {
           contactBadge.textContent = 'In-app message';
-          contactBox.innerHTML = `<p class="text-xs text-brand-teal-dark font-medium">Use the "Offer to Help" form below to reach ${escapeHtml(req.author)} directly.</p>`;
+          contactBox.innerHTML = `<p class="text-xs text-brand-blue-navy font-medium">Use the "Offer Support" form below to reach ${escapeHtml(req.author)} directly.</p>`;
         }
 
         const ownerBar = document.getElementById('ownerActionsBar');
-        if (req.isMine) {
+        if (mine) {
           ownerBar.classList.remove('hidden');
           ownerBar.classList.add('flex');
-          document.getElementById('btnToggleStatus').textContent = isHelped ? 'Reopen Request' : 'Mark as Helped';
+          document.getElementById('btnToggleStatus').textContent = isHelped ? 'Reopen Request' : 'Mark as Supported';
         } else {
           ownerBar.classList.add('hidden');
           ownerBar.classList.remove('flex');
         }
 
         document.getElementById('offerFormSection').classList.toggle('hidden', isHelped);
-        const needLoginForOffer = isLiveMode && !currentUser;
+        const needLoginForOffer = !currentUser;
         document.getElementById('offerLoginPrompt').classList.toggle('hidden', !needLoginForOffer);
         document.getElementById('offerForm').classList.toggle('hidden', needLoginForOffer);
 
         document.getElementById('detailOffersCount').textContent = req.offers.length + (req.offers.length === 1 ? ' response' : ' responses');
         const offersList = document.getElementById('detailOffersList');
         if (req.offers.length === 0) {
-          offersList.innerHTML = `<div class="text-xs text-brand-muted bg-brand-sand rounded-xl px-4 py-4 text-center border border-dashed border-stone-200">No offers yet. Be the first to reach out!</div>`;
+          offersList.innerHTML = `<div class="text-xs text-brand-muted bg-brand-canvas rounded-xl px-4 py-4 text-center border border-dashed border-blue-200">No offers yet. Be the first to share a referral, review, or lead!</div>`;
         } else {
           offersList.innerHTML = req.offers.map((off) => `
-            <div class="rounded-xl bg-brand-sand/80 border border-stone-200/80 p-3.5 space-y-1.5">
+            <div class="rounded-xl bg-brand-blue-soft/60 border border-blue-100 p-3.5 space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold ${avatarColor(off.name)}">${escapeHtml(initials(off.name))}</div>
-                  <span class="text-xs font-bold text-brand-ink">${escapeHtml(off.name)}</span>
-                  ${off.isMine ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-brand-teal-light text-brand-teal-dark">You</span>' : ''}
+                  <span class="text-xs font-bold text-brand-blue-navy">${escapeHtml(off.name)}</span>
+                  ${isOfferMine(off) ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-brand-blue text-white">You</span>' : ''}
                 </div>
                 <span class="text-[11px] text-brand-muted">${timeAgo(off.createdAt)}</span>
               </div>
               <p class="text-xs sm:text-sm text-brand-ink leading-relaxed">${escapeHtml(off.message)}</p>
-              <div class="text-[11px] font-medium text-brand-teal-dark flex items-center gap-1 pt-0.5">
-                <i data-lucide="phone-call" class="w-3 h-3"></i>
+              <div class="text-[11px] font-semibold text-brand-blue flex items-center gap-1 pt-0.5 break-all">
+                <i data-lucide="link" class="w-3 h-3 shrink-0"></i>
                 <span>Contact: ${escapeHtml(off.contact)}</span>
               </div>
             </div>
@@ -1160,6 +1290,11 @@
 
       async function handleOfferSubmit(e) {
         e.preventDefault();
+        if (!currentUser) {
+          closeDetailModal();
+          openAuthModal('login');
+          return;
+        }
         if (!activeDetailId) return;
         const req = state.requests.find((r) => r.id === activeDetailId);
         if (!req) return;
@@ -1172,7 +1307,7 @@
         const btn = document.getElementById('btnSubmitOffer');
         btn.disabled = true;
         try {
-          if (isLiveMode && sb && currentUser) {
+          if (isLiveMode && sb) {
             const { error } = await sb.from('offers').insert({
               request_id: req.id,
               user_id: currentUser.id,
@@ -1185,20 +1320,19 @@
           } else {
             req.offers.unshift({
               id: 'off-' + Date.now(),
+              userId: currentUser.id,
               name,
               contact,
               message,
               isMine: true,
               createdAt: Date.now()
             });
-            state.lastUserName = name;
-            saveState();
+            saveDemoState();
             document.getElementById('offerMessage').value = '';
-            document.getElementById('offerContact').value = '';
             renderDetailContent(req);
             render();
           }
-          showToast('Your offer was sent to ' + req.author + '!');
+          showToast('Your support offer was sent to ' + req.author + '!');
         } catch (err) {
           showToast('Could not send offer: ' + (err.message || 'Unknown error'));
         } finally {
@@ -1222,7 +1356,7 @@
         });
       });
 
-      // Connect modal events
+      // Connect modal
       document.getElementById('btnOpenConnect').addEventListener('click', openConnectModal);
       document.getElementById('btnFooterConnect').addEventListener('click', openConnectModal);
       document.getElementById('btnCloseConnect').addEventListener('click', closeConnectModal);
@@ -1233,7 +1367,7 @@
         closeConnectModal();
       });
 
-      // Auth modal events
+      // Auth modal
       document.getElementById('btnOpenAuth').addEventListener('click', () => openAuthModal('login'));
       document.getElementById('btnOfferSignIn').addEventListener('click', () => {
         closeDetailModal();
@@ -1242,10 +1376,11 @@
       document.getElementById('btnCloseAuth').addEventListener('click', closeAuthModal);
       document.getElementById('tabAuthLogin').addEventListener('click', () => setAuthMode('login'));
       document.getElementById('tabAuthSignup').addEventListener('click', () => setAuthMode('signup'));
+      document.getElementById('btnGoogleAuth').addEventListener('click', handleGoogleAuth);
       document.getElementById('authForm').addEventListener('submit', handleAuthSubmit);
       document.getElementById('btnSignOut').addEventListener('click', handleSignOut);
 
-      // Post modal events
+      // Post modal
       document.getElementById('btnOpenPost').addEventListener('click', openPostModal);
       document.getElementById('btnHeroPost').addEventListener('click', openPostModal);
       document.getElementById('btnEmptyPost').addEventListener('click', openPostModal);
@@ -1279,6 +1414,11 @@
         render();
       });
 
+      document.getElementById('typeFilter').addEventListener('change', (e) => {
+        activeType = e.target.value;
+        render();
+      });
+
       document.getElementById('statusFilter').addEventListener('change', (e) => {
         activeStatus = e.target.value;
         render();
@@ -1290,11 +1430,13 @@
       });
 
       document.getElementById('btnResetFilters').addEventListener('click', () => {
+        activeType = 'all';
         activeCategory = 'all';
         activeStatus = 'all';
         searchQuery = '';
         searchInput.value = '';
         clearBtn.classList.add('hidden');
+        document.getElementById('typeFilter').value = 'all';
         document.getElementById('statusFilter').value = 'all';
         render();
       });
@@ -1309,19 +1451,16 @@
         const nextStatus = req.status === 'helped' ? 'open' : 'helped';
         try {
           if (isLiveMode && sb && currentUser) {
-            const { error } = await sb
-              .from('requests')
-              .update({ status: nextStatus })
-              .eq('id', req.id);
+            const { error } = await sb.from('requests').update({ status: nextStatus }).eq('id', req.id);
             if (error) throw error;
             await fetchRequestsFromSupabase();
           } else {
             req.status = nextStatus;
-            saveState();
+            saveDemoState();
             renderDetailContent(req);
             render();
           }
-          showToast(nextStatus === 'helped' ? 'Marked as helped!' : 'Request reopened.');
+          showToast(nextStatus === 'helped' ? 'Marked as supported!' : 'Request reopened.');
         } catch (err) {
           showToast('Could not update status: ' + err.message);
         }
@@ -1351,7 +1490,7 @@
             await fetchRequestsFromSupabase();
           } else {
             state.requests = state.requests.filter((r) => r.id !== targetId);
-            saveState();
+            saveDemoState();
             closeDetailModal();
             render();
           }
@@ -1362,25 +1501,20 @@
       });
 
       document.getElementById('btnResetDemo').addEventListener('click', () => {
-        state = {
-          requests: JSON.parse(JSON.stringify(DEFAULT_REQUESTS)),
-          lastUserName: ''
-        };
-        saveState();
+        state = { requests: JSON.parse(JSON.stringify(DEFAULT_REQUESTS)) };
+        saveDemoState();
         activeTab = 'all';
+        activeType = 'all';
         activeCategory = 'all';
         activeStatus = 'all';
         searchQuery = '';
         searchInput.value = '';
         clearBtn.classList.add('hidden');
+        document.getElementById('typeFilter').value = 'all';
         document.getElementById('statusFilter').value = 'all';
         render();
-        showToast('Sample community requests restored.');
+        showToast('Sample career requests restored.');
       });
-
-      function saveState() {
-        if (!isLiveMode) saveDemoState();
-      }
 
       // Close modals on backdrop click or Escape
       ['connectModal', 'authModal', 'postModal', 'detailModal', 'confirmModal'].forEach((modalId) => {
@@ -1415,8 +1549,9 @@
         }
       });
 
-      // Boot: auto-connect if keys are configured, otherwise run Demo Mode
+      // Boot
       (async function boot() {
+        restoreDemoSession();
         updateConnectionBanner();
         render();
         const savedCfg = loadSavedConfig();
@@ -1425,7 +1560,9 @@
             await initSupabase(savedCfg.url, savedCfg.key);
           } catch (err) {
             showToast('Saved Supabase connection failed — running Demo Mode.');
+            restoreDemoSession();
             updateConnectionBanner();
+            render();
           }
         }
       })();

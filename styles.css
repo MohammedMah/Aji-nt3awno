@@ -1,6 +1,6 @@
 body {
-      background-color: #FAF8F5;
-      color: #1E293B;
+      background-color: #F8FAFC;
+      color: #0F172A;
       font-family: 'Inter', system-ui, sans-serif;
     }
     .no-scrollbar::-webkit-scrollbar {
@@ -15,8 +15,8 @@ body {
     }
     .card-hover:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 24px -10px rgba(15, 118, 110, 0.14);
-      border-color: #99F6E4;
+      box-shadow: 0 12px 26px -10px rgba(29, 78, 216, 0.18);
+      border-color: #93C5FD;
     }
     .modal-backdrop {
       background-color: rgba(15, 23, 42, 0.55);

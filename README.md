@@ -1,18 +1,16 @@
-# aji nt3awno (أجي نتعاونو)
+# aji nt3awno (أجي نتعاونو) — Jobs & Internships
 
-A community mutual-aid web app backed by Supabase.
+A community platform in blue and white dedicated to professional social support for finding an **internship (stage)** or a **job (emploi)**.
 
 ## Files
-- `index.html` — Main UI markup and layout
-- `styles.css` — Custom styles and animations
+- `index.html` — App layout and modals
+- `styles.css` — Blue & white theme styles
 - `config.js` — Your Supabase Project URL and anon public key (**edit this file once**)
-- `app.js` — App logic (Supabase Auth, real-time sync, CRUD, filtering, Demo Mode fallback)
+- `app.js` — Auth (Email/Password + Google OAuth + Demo Mode), real-time Supabase CRUD, filters
 - `hero.jpg` — Hero illustration
-- `schema.sql` — Database tables and Row Level Security (RLS) policies for Supabase
+- `schema.sql` — Database tables and RLS policies (includes `request_type` and `linkedin` contact method)
 
-## Quick Start (3 Steps)
-1. **Create your tables:** Open Supabase Dashboard → **SQL Editor**, paste the contents of `schema.sql`, and click **Run**.
-2. **Add your keys:** Open `config.js` and replace `YOUR_SUPABASE_URL` and `YOUR_SUPABASE_ANON_KEY` with the values from **Project Settings → API**.
-3. **Deploy:** Drag and drop this entire folder onto [app.netlify.com/drop](https://app.netlify.com/drop) (or push to GitHub and import into Vercel).
-
-> **Tip:** Until you fill in `config.js`, the app runs in local Demo Mode so you can test the UI without any setup.
+## Deploy in 3 Steps
+1. Run `schema.sql` in **Supabase SQL Editor**.
+2. Paste your **Project URL** and **anon public key** into `config.js`.
+3. Push to GitHub and deploy with **Vercel** or drag-and-drop to **Netlify Drop**.

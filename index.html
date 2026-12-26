@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>aji nt3awno · Community Mutual Aid</title>
+  <title>aji nt3awno · Career &amp; Internship Mutual Aid</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -20,16 +20,15 @@
           },
           colors: {
             brand: {
-              teal: '#0F766E',
-              'teal-dark': '#115E59',
-              'teal-light': '#CCFBF1',
-              terra: '#C25E2E',
-              'terra-dark': '#9A431C',
-              'terra-light': '#FFEDD5',
-              sand: '#FAF8F5',
-              'sand-dark': '#F2EDE4',
-              ink: '#1E293B',
-              muted: '#64748B'
+              blue: '#1D4ED8',
+              'blue-hover': '#1E40AF',
+              'blue-navy': '#0F2A6B',
+              'blue-soft': '#EFF6FF',
+              'blue-tint': '#DBEAFE',
+              sky: '#0284C7',
+              canvas: '#F8FAFC',
+              ink: '#0F172A',
+              muted: '#475569'
             }
           }
         }
@@ -41,79 +40,79 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Sticky Navigation Bar -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200/80">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-blue-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Logo -->
       <button id="btnLogoHome" type="button" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-brand-teal text-white flex items-center justify-center shadow-sm">
-          <i data-lucide="hand-heart" class="w-5 h-5"></i>
+        <div class="w-9 h-9 rounded-xl bg-brand-blue text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="briefcase-business" class="w-5 h-5"></i>
         </div>
         <div class="leading-tight">
-          <div class="font-extrabold text-base sm:text-lg tracking-tight text-brand-ink">aji nt3awno</div>
-          <div class="font-arabic text-[11px] font-semibold text-brand-teal -mt-0.5">أجي نتعاونو</div>
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-brand-blue-navy">aji nt3awno</div>
+          <div class="font-arabic text-[11px] font-semibold text-brand-blue -mt-0.5">أجي نتعاونو · Jobs &amp; Stages</div>
         </div>
       </button>
 
       <!-- Desktop Tabs -->
-      <nav class="hidden lg:flex items-center gap-1 bg-brand-sand-dark/80 p-1 rounded-xl" aria-label="Primary">
+      <nav class="hidden lg:flex items-center gap-1 bg-brand-blue-soft p-1 rounded-xl border border-blue-100" aria-label="Primary">
         <button data-tab="all" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
           <i data-lucide="globe" class="w-4 h-4"></i>
           <span>Public Board</span>
-          <span id="badgeAll" class="ml-0.5 text-xs px-1.5 py-0.5 rounded-full bg-white text-brand-ink">0</span>
+          <span id="badgeAll" class="ml-0.5 text-xs px-1.5 py-0.5 rounded-full bg-blue-50 text-brand-blue-navy">0</span>
         </button>
         <button data-tab="mine" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
           <i data-lucide="user-round" class="w-4 h-4"></i>
           <span>My Requests</span>
-          <span id="badgeMine" class="ml-0.5 text-xs px-1.5 py-0.5 rounded-full bg-white text-brand-ink">0</span>
+          <span id="badgeMine" class="ml-0.5 text-xs px-1.5 py-0.5 rounded-full bg-blue-50 text-brand-blue-navy">0</span>
         </button>
         <button data-tab="offers" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
-          <i data-lucide="message-circle-heart" class="w-4 h-4"></i>
+          <i data-lucide="handshake" class="w-4 h-4"></i>
           <span>My Offers</span>
-          <span id="badgeOffers" class="ml-0.5 text-xs px-1.5 py-0.5 rounded-full bg-white text-brand-ink">0</span>
+          <span id="badgeOffers" class="ml-0.5 text-xs px-1.5 py-0.5 rounded-full bg-blue-50 text-brand-blue-navy">0</span>
         </button>
       </nav>
 
       <!-- Actions -->
       <div class="flex items-center gap-2 shrink-0">
         <!-- Auth Button / User Pill -->
-        <button id="btnOpenAuth" type="button" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl border border-stone-200 bg-white hover:bg-brand-sand text-brand-ink transition">
-          <i data-lucide="log-in" class="w-4 h-4 text-brand-teal"></i>
+        <button id="btnOpenAuth" type="button" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl border border-blue-200 bg-white hover:bg-brand-blue-soft text-brand-blue-navy transition">
+          <i data-lucide="user-circle-2" class="w-4 h-4 text-brand-blue"></i>
           <span id="authBtnLabel">Sign In</span>
         </button>
 
         <!-- Primary CTA -->
-        <button id="btnOpenPost" type="button" class="inline-flex items-center gap-1.5 bg-brand-terra hover:bg-brand-terra-dark text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-xl shadow-sm transition active:scale-[0.98]">
+        <button id="btnOpenPost" type="button" class="inline-flex items-center gap-1.5 bg-brand-blue hover:bg-brand-blue-hover text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-xl shadow-sm transition active:scale-[0.98]">
           <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>Ask for Help</span>
+          <span>Ask for Support</span>
         </button>
       </div>
     </div>
 
     <!-- Mobile / Tablet Tabs -->
-    <div class="lg:hidden border-t border-stone-200/70 bg-white px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+    <div class="lg:hidden border-t border-blue-100 bg-white px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
       <button data-tab="all" class="nav-tab flex-1 justify-center px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1 whitespace-nowrap">
         <span>Public Board</span>
-        <span id="badgeAllMobile" class="text-[11px] px-1.5 py-0.5 rounded-full bg-stone-100 text-brand-ink">0</span>
+        <span id="badgeAllMobile" class="text-[11px] px-1.5 py-0.5 rounded-full bg-blue-50 text-brand-blue-navy">0</span>
       </button>
       <button data-tab="mine" class="nav-tab flex-1 justify-center px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1 whitespace-nowrap">
         <span>My Requests</span>
-        <span id="badgeMineMobile" class="text-[11px] px-1.5 py-0.5 rounded-full bg-stone-100 text-brand-ink">0</span>
+        <span id="badgeMineMobile" class="text-[11px] px-1.5 py-0.5 rounded-full bg-blue-50 text-brand-blue-navy">0</span>
       </button>
       <button data-tab="offers" class="nav-tab flex-1 justify-center px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1 whitespace-nowrap">
         <span>My Offers</span>
-        <span id="badgeOffersMobile" class="text-[11px] px-1.5 py-0.5 rounded-full bg-stone-100 text-brand-ink">0</span>
+        <span id="badgeOffersMobile" class="text-[11px] px-1.5 py-0.5 rounded-full bg-blue-50 text-brand-blue-navy">0</span>
       </button>
     </div>
   </header>
 
   <!-- Connection Status Strip -->
-  <div id="connectionBanner" class="bg-amber-50 border-b border-amber-200/80 text-amber-950 text-xs">
+  <div id="connectionBanner" class="bg-brand-blue-soft border-b border-blue-200/80 text-brand-blue-navy text-xs">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <span id="connDot" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
-        <span id="connText"><strong>Demo Mode:</strong> Data is saved locally in this browser. Connect your Supabase project to go live.</span>
+        <span id="connDot" class="w-2 h-2 rounded-full bg-brand-blue shrink-0"></span>
+        <span id="connText"><strong>Local Demo Mode:</strong> Accounts and posts are saved in this browser. Connect Supabase to go live.</span>
       </div>
-      <button id="btnOpenConnect" type="button" class="font-bold text-amber-900 underline underline-offset-2 hover:text-brand-terra transition whitespace-nowrap">
+      <button id="btnOpenConnect" type="button" class="font-bold text-brand-blue underline underline-offset-2 hover:text-brand-blue-navy transition whitespace-nowrap">
         Connect Supabase
       </button>
     </div>
@@ -123,51 +122,51 @@
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
 
     <!-- Hero Banner (only on Public Board tab) -->
-    <section id="heroBanner" class="relative overflow-hidden rounded-3xl bg-white border border-stone-200/80 shadow-sm">
+    <section id="heroBanner" class="relative overflow-hidden rounded-3xl bg-white border border-blue-100 shadow-sm">
       <div class="grid md:grid-cols-12 items-stretch">
         <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-center gap-4">
-          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-brand-teal-light/70 text-brand-teal-dark text-xs font-semibold">
-            <span class="w-2 h-2 rounded-full bg-brand-teal animate-pulse"></span>
-            <span>Open Community Board · Casablanca &amp; Beyond</span>
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-brand-blue-soft text-brand-blue text-xs font-semibold border border-blue-200/70">
+            <span class="w-2 h-2 rounded-full bg-brand-blue animate-pulse"></span>
+            <span>Internships &amp; Job Search Support Only</span>
           </div>
           <div>
-            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-brand-ink leading-tight">
-              Need a hand? <span class="text-brand-teal">Ask your neighbors.</span>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-brand-blue-navy leading-tight">
+              Looking for an <span class="text-brand-blue">internship or job?</span> Let's help each other.
             </h1>
             <p class="mt-2.5 text-sm sm:text-base text-brand-muted leading-relaxed">
-              Post what you need help with so everyone can see it. When someone wants to lend a hand, they can reach out directly.
+              A dedicated community board for professional support — referrals, CV reviews, interview prep, and leads for <strong>stages</strong> and <strong>jobs</strong>.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button id="btnHeroPost" type="button" class="inline-flex items-center gap-2 bg-brand-terra hover:bg-brand-terra-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition">
+            <button id="btnHeroPost" type="button" class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-blue-hover text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition">
               <i data-lucide="plus-circle" class="w-4 h-4"></i>
-              <span>Post a Help Request</span>
+              <span>Post Career Request</span>
             </button>
-            <button id="btnHeroBrowse" type="button" class="inline-flex items-center gap-2 bg-brand-sand hover:bg-brand-sand-dark text-brand-ink border border-stone-200 text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+            <button id="btnHeroBrowse" type="button" class="inline-flex items-center gap-2 bg-white hover:bg-brand-blue-soft text-brand-blue-navy border border-blue-200 text-sm font-semibold px-4 py-2.5 rounded-xl transition">
               <i data-lucide="arrow-down" class="w-4 h-4"></i>
               <span>Browse Requests</span>
             </button>
           </div>
           <!-- Live Stats -->
-          <div class="grid grid-cols-3 gap-3 pt-3 border-t border-stone-100 mt-1">
+          <div class="grid grid-cols-3 gap-3 pt-3 border-t border-blue-50 mt-1">
             <div>
-              <div id="statOpen" class="text-xl sm:text-2xl font-extrabold text-brand-teal">0</div>
+              <div id="statOpen" class="text-xl sm:text-2xl font-extrabold text-brand-blue">0</div>
               <div class="text-xs text-brand-muted font-medium">Open requests</div>
             </div>
             <div>
-              <div id="statOffers" class="text-xl sm:text-2xl font-extrabold text-brand-terra">0</div>
-              <div class="text-xs text-brand-muted font-medium">Offers sent</div>
+              <div id="statOffers" class="text-xl sm:text-2xl font-extrabold text-brand-sky">0</div>
+              <div class="text-xs text-brand-muted font-medium">Support offers</div>
             </div>
             <div>
-              <div id="statHelped" class="text-xl sm:text-2xl font-extrabold text-brand-ink">0</div>
-              <div class="text-xs text-brand-muted font-medium">Completed</div>
+              <div id="statHelped" class="text-xl sm:text-2xl font-extrabold text-brand-blue-navy">0</div>
+              <div class="text-xs text-brand-muted font-medium">Supported</div>
             </div>
           </div>
         </div>
-        <div class="md:col-span-6 relative min-h-[210px] sm:min-h-[260px] bg-brand-sand-dark">
+        <div class="md:col-span-6 relative min-h-[210px] sm:min-h-[260px] bg-brand-blue-soft">
           <img
             src="hero.jpg"
-            alt="Neighbors helping each other in a sunlit Moroccan courtyard"
+            alt="Young professionals and students helping each other find internships and jobs in Casablanca"
             class="w-full h-full object-cover"
           />
         </div>
@@ -176,31 +175,38 @@
 
     <!-- Search & Filter Bar -->
     <section id="boardSection" class="space-y-4">
-      <div class="bg-white border border-stone-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-3">
+      <div class="bg-white border border-blue-100 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-3">
         <div class="flex flex-col sm:flex-row gap-3">
           <!-- Search input -->
           <div class="relative flex-1">
-            <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i data-lucide="search" class="w-4 h-4 text-blue-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             <input
               id="searchInput"
               type="text"
-              placeholder="Search help requests, neighborhoods (e.g. Maarif), or people..."
-              class="w-full pl-10 pr-9 py-2.5 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal transition"
+              placeholder="Search role, field (e.g. PFE, React, Finance), city, or person..."
+              class="w-full pl-10 pr-9 py-2.5 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue transition"
             />
-            <button id="btnClearSearch" type="button" title="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1">
+            <button id="btnClearSearch" type="button" title="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
           </div>
 
+          <!-- Opportunity Type filter -->
+          <select id="typeFilter" aria-label="Filter by opportunity type" class="py-2.5 px-3 text-sm bg-brand-canvas border border-blue-100 rounded-xl font-medium text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue">
+            <option value="all">Internships &amp; Jobs</option>
+            <option value="internship">Internship (Stage)</option>
+            <option value="job">Job Search (Emploi)</option>
+          </select>
+
           <!-- Status filter -->
-          <select id="statusFilter" aria-label="Filter by status" class="py-2.5 px-3 text-sm bg-brand-sand border border-stone-200 rounded-xl font-medium text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal">
+          <select id="statusFilter" aria-label="Filter by status" class="py-2.5 px-3 text-sm bg-brand-canvas border border-blue-100 rounded-xl font-medium text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue">
             <option value="all">All statuses</option>
             <option value="open">Open only</option>
-            <option value="helped">Helped / Resolved</option>
+            <option value="helped">Supported / Resolved</option>
           </select>
 
           <!-- Sort selector -->
-          <select id="sortSelect" aria-label="Sort requests" class="py-2.5 px-3 text-sm bg-brand-sand border border-stone-200 rounded-xl font-medium text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal">
+          <select id="sortSelect" aria-label="Sort requests" class="py-2.5 px-3 text-sm bg-brand-canvas border border-blue-100 rounded-xl font-medium text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue">
             <option value="newest">Newest first</option>
             <option value="urgent">Most urgent</option>
             <option value="offers">Most helpers</option>
@@ -214,55 +220,55 @@
       <!-- Active Tab Title & Count -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-1">
         <div>
-          <h2 id="feedHeading" class="text-lg sm:text-xl font-bold text-brand-ink">Public Help Board</h2>
-          <p id="feedSubheading" class="text-xs sm:text-sm text-brand-muted">Visible to everyone in the community. Pick any request to contact the requester and help out.</p>
+          <h2 id="feedHeading" class="text-lg sm:text-xl font-bold text-brand-blue-navy">Public Career Support Board</h2>
+          <p id="feedSubheading" class="text-xs sm:text-sm text-brand-muted">Requests are strictly for finding an internship or a job. Contact anyone you can refer, review, or guide.</p>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btnRefresh" type="button" class="hidden inline-flex items-center gap-1 text-xs font-semibold text-brand-teal bg-white border border-stone-200 hover:bg-brand-sand px-2.5 py-1 rounded-full transition" title="Refresh from Supabase">
+          <button id="btnRefresh" type="button" class="hidden inline-flex items-center gap-1 text-xs font-semibold text-brand-blue bg-white border border-blue-200 hover:bg-brand-blue-soft px-2.5 py-1 rounded-full transition" title="Refresh from Supabase">
             <i data-lucide="refresh-cw" class="w-3 h-3"></i>
             <span>Refresh</span>
           </button>
-          <div id="resultsCount" class="text-xs font-semibold text-brand-muted bg-white border border-stone-200 px-3 py-1 rounded-full">0 requests</div>
+          <div id="resultsCount" class="text-xs font-semibold text-brand-blue-navy bg-white border border-blue-100 px-3 py-1 rounded-full">0 requests</div>
         </div>
       </div>
 
       <!-- Loading Indicator -->
-      <div id="loadingState" class="hidden bg-white border border-stone-200 rounded-2xl p-10 text-center space-y-2">
-        <div class="w-8 h-8 mx-auto rounded-full border-2 border-brand-teal border-t-transparent animate-spin"></div>
-        <p class="text-sm font-medium text-brand-muted">Loading requests from Supabase…</p>
+      <div id="loadingState" class="hidden bg-white border border-blue-100 rounded-2xl p-10 text-center space-y-2">
+        <div class="w-8 h-8 mx-auto rounded-full border-2 border-brand-blue border-t-transparent animate-spin"></div>
+        <p class="text-sm font-medium text-brand-muted">Loading career requests from Supabase…</p>
       </div>
 
       <!-- Request Cards Grid -->
       <div id="requestsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
       <!-- Empty State -->
-      <div id="emptyState" class="hidden bg-white border border-dashed border-stone-300 rounded-2xl p-10 text-center space-y-3">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-brand-sand-dark flex items-center justify-center text-brand-teal">
-          <i data-lucide="inbox" class="w-6 h-6"></i>
+      <div id="emptyState" class="hidden bg-white border border-dashed border-blue-200 rounded-2xl p-10 text-center space-y-3">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-brand-blue-soft flex items-center justify-center text-brand-blue">
+          <i data-lucide="briefcase" class="w-6 h-6"></i>
         </div>
-        <h3 id="emptyTitle" class="text-base font-bold text-brand-ink">No matching help requests</h3>
-        <p id="emptyDesc" class="text-sm text-brand-muted max-w-md mx-auto">Try clearing your filters or be the first to post a request for help.</p>
+        <h3 id="emptyTitle" class="text-base font-bold text-brand-blue-navy">No matching requests</h3>
+        <p id="emptyDesc" class="text-sm text-brand-muted max-w-md mx-auto">Try clearing your filters or post a request for internship or job-search support.</p>
         <div class="pt-1 flex justify-center gap-2">
-          <button id="btnResetFilters" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl border border-stone-200 hover:bg-brand-sand text-brand-ink transition">Reset Filters</button>
-          <button id="btnEmptyPost" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl bg-brand-terra hover:bg-brand-terra-dark text-white transition">Ask for Help</button>
+          <button id="btnResetFilters" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl border border-blue-200 hover:bg-brand-blue-soft text-brand-blue-navy transition">Reset Filters</button>
+          <button id="btnEmptyPost" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl bg-brand-blue hover:bg-brand-blue-hover text-white transition">Ask for Support</button>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-stone-200/80 bg-white mt-8">
+  <footer class="border-t border-blue-100 bg-white mt-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-brand-muted">
       <div class="flex items-center gap-2 flex-wrap justify-center">
-        <span class="font-bold text-brand-ink">aji nt3awno</span>
-        <span class="font-arabic text-brand-teal font-semibold">أجي نتعاونو</span>
-        <span id="footerModeText">· Demo data stored locally in your browser.</span>
+        <span class="font-bold text-brand-blue-navy">aji nt3awno</span>
+        <span class="font-arabic text-brand-blue font-semibold">أجي نتعاونو</span>
+        <span id="footerModeText">· Professional support for internships &amp; jobs.</span>
       </div>
       <div class="flex items-center gap-4">
-        <button id="btnFooterConnect" type="button" class="text-brand-teal hover:text-brand-teal-dark font-semibold underline underline-offset-2 transition">
+        <button id="btnFooterConnect" type="button" class="text-brand-blue hover:text-brand-blue-navy font-semibold underline underline-offset-2 transition">
           Database settings
         </button>
-        <button id="btnResetDemo" type="button" class="text-stone-500 hover:text-brand-terra font-medium underline underline-offset-2 transition">
+        <button id="btnResetDemo" type="button" class="text-slate-500 hover:text-brand-blue font-medium underline underline-offset-2 transition">
           Restore sample requests
         </button>
       </div>
@@ -271,37 +277,37 @@
 
   <!-- MODAL: Supabase Connection Settings -->
   <div id="connectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="connectModalTitle">
-    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-stone-200 overflow-hidden max-h-[92vh] flex flex-col animate-fade-up">
-      <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-brand-sand/70">
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-blue-100 overflow-hidden max-h-[92vh] flex flex-col animate-fade-up">
+      <div class="px-6 py-4 border-b border-blue-100 flex items-center justify-between bg-brand-blue-soft/70">
         <div>
-          <h2 id="connectModalTitle" class="text-lg font-extrabold text-brand-ink">Connect to Supabase</h2>
-          <p class="text-xs text-brand-muted">Paste your Project URL &amp; anon public key from Project Settings → API.</p>
+          <h2 id="connectModalTitle" class="text-lg font-extrabold text-brand-blue-navy">Connect to Supabase</h2>
+          <p class="text-xs text-brand-muted">Or set your credentials permanently inside <code class="text-brand-blue font-semibold">config.js</code>.</p>
         </div>
-        <button id="btnCloseConnect" type="button" class="p-2 rounded-xl text-stone-500 hover:bg-stone-200/60 hover:text-brand-ink transition" aria-label="Close modal">
+        <button id="btnCloseConnect" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-blue-100 hover:text-brand-blue-navy transition" aria-label="Close modal">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <form id="connectForm" class="p-6 space-y-4 overflow-y-auto">
-        <div class="bg-brand-teal-light/40 border border-brand-teal/20 rounded-2xl p-3.5 text-xs text-brand-teal-dark space-y-1">
+        <div class="bg-brand-blue-soft border border-blue-200/70 rounded-2xl p-3.5 text-xs text-brand-blue-navy space-y-1">
           <div class="font-bold">Where to find these in Supabase:</div>
           <p>Open your project → <strong>Project Settings</strong> (gear icon) → <strong>API</strong> → copy <strong>Project URL</strong> and <strong>anon / public</strong> key.</p>
         </div>
         <div>
-          <label for="sbUrlInput" class="block text-xs font-semibold text-brand-ink uppercase tracking-wide mb-1.5">Project URL *</label>
-          <input id="sbUrlInput" type="url" required placeholder="https://xxxxxxxxxxxx.supabase.co" class="w-full px-3.5 py-2.5 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal" />
+          <label for="sbUrlInput" class="block text-xs font-semibold text-brand-blue-navy uppercase tracking-wide mb-1.5">Project URL *</label>
+          <input id="sbUrlInput" type="url" required placeholder="https://xxxxxxxxxxxx.supabase.co" class="w-full px-3.5 py-2.5 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue" />
         </div>
         <div>
-          <label for="sbKeyInput" class="block text-xs font-semibold text-brand-ink uppercase tracking-wide mb-1.5">Anon Public Key *</label>
-          <textarea id="sbKeyInput" required rows="3" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3.5 py-2.5 text-xs font-mono bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal resize-none"></textarea>
+          <label for="sbKeyInput" class="block text-xs font-semibold text-brand-blue-navy uppercase tracking-wide mb-1.5">Anon Public Key *</label>
+          <textarea id="sbKeyInput" required rows="3" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3.5 py-2.5 text-xs font-mono bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue resize-none"></textarea>
         </div>
         <div id="connectError" class="hidden text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-blue-50">
           <button id="btnDisconnectSb" type="button" class="hidden px-3.5 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 rounded-xl border border-red-200 transition">
             Disconnect (Demo Mode)
           </button>
           <div class="flex items-center gap-2 ml-auto">
-            <button id="btnCancelConnect" type="button" class="px-4 py-2 text-sm font-semibold text-brand-muted hover:text-brand-ink rounded-xl hover:bg-stone-100 transition">Cancel</button>
-            <button id="btnSaveConnect" type="submit" class="inline-flex items-center gap-1.5 px-5 py-2 text-sm font-semibold bg-brand-teal hover:bg-brand-teal-dark text-white rounded-xl shadow-sm transition">
+            <button id="btnCancelConnect" type="button" class="px-4 py-2 text-sm font-semibold text-brand-muted hover:text-brand-blue-navy rounded-xl hover:bg-blue-50 transition">Cancel</button>
+            <button id="btnSaveConnect" type="submit" class="inline-flex items-center gap-1.5 px-5 py-2 text-sm font-semibold bg-brand-blue hover:bg-brand-blue-hover text-white rounded-xl shadow-sm transition">
               <i data-lucide="plug" class="w-4 h-4"></i>
               <span>Connect Live</span>
             </button>
@@ -311,53 +317,71 @@
     </div>
   </div>
 
-  <!-- MODAL: Auth (Sign In / Sign Up / Account) -->
+  <!-- MODAL: Auth (Sign In / Sign Up / Google / Account) -->
   <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
-    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-stone-200 overflow-hidden max-h-[92vh] flex flex-col animate-fade-up">
-      <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-brand-sand/70">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-blue-100 overflow-hidden max-h-[92vh] flex flex-col animate-fade-up">
+      <div class="px-6 py-4 border-b border-blue-100 flex items-center justify-between bg-brand-blue-soft/70">
         <div>
-          <h2 id="authModalTitle" class="text-lg font-extrabold text-brand-ink">Sign In</h2>
-          <p id="authModalSub" class="text-xs text-brand-muted">Access your account to post requests and contact helpers.</p>
+          <h2 id="authModalTitle" class="text-lg font-extrabold text-brand-blue-navy">Sign In</h2>
+          <p id="authModalSub" class="text-xs text-brand-muted">Create a free account to post requests and connect with mentors.</p>
         </div>
-        <button id="btnCloseAuth" type="button" class="p-2 rounded-xl text-stone-500 hover:bg-stone-200/60 hover:text-brand-ink transition" aria-label="Close modal">
+        <button id="btnCloseAuth" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-blue-100 hover:text-brand-blue-navy transition" aria-label="Close modal">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <!-- Signed-out View -->
       <div id="authSignedOutView" class="p-6 space-y-4 overflow-y-auto">
-        <div class="grid grid-cols-2 gap-1 bg-brand-sand-dark/80 p-1 rounded-xl">
-          <button id="tabAuthLogin" type="button" class="py-1.5 rounded-lg text-sm font-semibold transition bg-white text-brand-teal shadow-sm">Log In</button>
-          <button id="tabAuthSignup" type="button" class="py-1.5 rounded-lg text-sm font-semibold transition text-brand-muted hover:text-brand-ink">Create Account</button>
+        <div class="grid grid-cols-2 gap-1 bg-brand-blue-soft p-1 rounded-xl border border-blue-100">
+          <button id="tabAuthLogin" type="button" class="py-1.5 rounded-lg text-sm font-semibold transition bg-white text-brand-blue shadow-sm">Log In</button>
+          <button id="tabAuthSignup" type="button" class="py-1.5 rounded-lg text-sm font-semibold transition text-brand-muted hover:text-brand-blue-navy">Create Account</button>
+        </div>
+
+        <!-- Google Sign-In -->
+        <button id="btnGoogleAuth" type="button" class="w-full py-2.5 px-4 rounded-xl border border-blue-200 bg-white hover:bg-brand-blue-soft text-sm font-semibold text-brand-blue-navy flex items-center justify-center gap-2.5 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div class="flex items-center gap-3 text-[11px] font-medium text-slate-400 uppercase tracking-wider">
+          <div class="h-px bg-blue-100 flex-1"></div>
+          <span>or email</span>
+          <div class="h-px bg-blue-100 flex-1"></div>
         </div>
 
         <form id="authForm" class="space-y-3.5">
           <div id="authNameWrap" class="hidden">
-            <label for="authFullName" class="block text-xs font-semibold text-brand-ink uppercase tracking-wide mb-1">Full Name *</label>
-            <input id="authFullName" type="text" maxlength="60" placeholder="e.g., Youssef Benali" class="w-full px-3.5 py-2.5 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal" />
+            <label for="authFullName" class="block text-xs font-semibold text-brand-blue-navy uppercase tracking-wide mb-1">Full Name *</label>
+            <input id="authFullName" type="text" maxlength="60" placeholder="e.g., Youssef Benali" class="w-full px-3.5 py-2.5 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue" />
           </div>
           <div id="authExtraWrap" class="hidden grid grid-cols-2 gap-3">
             <div>
-              <label for="authNeighborhood" class="block text-xs font-semibold text-brand-ink uppercase tracking-wide mb-1">Neighborhood</label>
-              <input id="authNeighborhood" type="text" maxlength="60" placeholder="Maarif, Casa" class="w-full px-3 py-2 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal" />
+              <label for="authNeighborhood" class="block text-xs font-semibold text-brand-blue-navy uppercase tracking-wide mb-1">City</label>
+              <input id="authNeighborhood" type="text" maxlength="60" placeholder="Casablanca" class="w-full px-3 py-2 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue" />
             </div>
             <div>
-              <label for="authPhone" class="block text-xs font-semibold text-brand-ink uppercase tracking-wide mb-1">Phone / WhatsApp</label>
-              <input id="authPhone" type="text" maxlength="30" placeholder="+212 6..." class="w-full px-3 py-2 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal" />
+              <label for="authPhone" class="block text-xs font-semibold text-brand-blue-navy uppercase tracking-wide mb-1">Phone / WhatsApp</label>
+              <input id="authPhone" type="text" maxlength="30" placeholder="+212 6..." class="w-full px-3 py-2 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue" />
             </div>
           </div>
           <div>
-            <label for="authEmail" class="block text-xs font-semibold text-brand-ink uppercase tracking-wide mb-1">Email *</label>
-            <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal" />
+            <label for="authEmail" class="block text-xs font-semibold text-brand-blue-navy uppercase tracking-wide mb-1">Email *</label>
+            <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue" />
           </div>
           <div>
-            <label for="authPassword" class="block text-xs font-semibold text-brand-ink uppercase tracking-wide mb-1">Password *</label>
-            <input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal" />
+            <label for="authPassword" class="block text-xs font-semibold text-brand-blue-navy uppercase tracking-wide mb-1">Password *</label>
+            <input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue" />
           </div>
 
+          <div id="authModeHint" class="text-[11px] text-slate-500 bg-brand-canvas border border-blue-100 rounded-xl px-3 py-2"></div>
           <div id="authMessage" class="hidden text-xs font-medium rounded-xl px-3.5 py-2.5 border"></div>
 
-          <button id="btnAuthSubmit" type="submit" class="w-full py-2.5 text-sm font-semibold bg-brand-teal hover:bg-brand-teal-dark text-white rounded-xl shadow-sm transition">
+          <button id="btnAuthSubmit" type="submit" class="w-full py-2.5 text-sm font-semibold bg-brand-blue hover:bg-brand-blue-hover text-white rounded-xl shadow-sm transition">
             Log In
           </button>
         </form>
@@ -365,12 +389,12 @@
 
       <!-- Signed-in Account View -->
       <div id="authSignedInView" class="hidden p-6 space-y-4">
-        <div class="flex items-center gap-3 bg-brand-sand rounded-2xl p-4 border border-stone-200">
-          <div id="accountAvatar" class="w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold bg-brand-teal text-white shrink-0"></div>
+        <div class="flex items-center gap-3 bg-brand-blue-soft rounded-2xl p-4 border border-blue-200/70">
+          <div id="accountAvatar" class="w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold bg-brand-blue text-white shrink-0"></div>
           <div class="min-w-0">
-            <div id="accountName" class="font-bold text-brand-ink truncate"></div>
+            <div id="accountName" class="font-bold text-brand-blue-navy truncate"></div>
             <div id="accountEmail" class="text-xs text-brand-muted truncate"></div>
-            <div id="accountMeta" class="text-[11px] text-brand-teal font-medium truncate mt-0.5"></div>
+            <div id="accountMeta" class="text-[11px] text-brand-blue font-semibold truncate mt-0.5"></div>
           </div>
         </div>
         <div class="flex items-center justify-end gap-2">
@@ -383,82 +407,110 @@
     </div>
   </div>
 
-  <!-- MODAL: Post a Help Request -->
+  <!-- MODAL: Post a Career Support Request -->
   <div id="postModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
-    <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-stone-200 overflow-hidden max-h-[92vh] flex flex-col animate-fade-up">
-      <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-brand-sand/70">
+    <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-blue-100 overflow-hidden max-h-[92vh] flex flex-col animate-fade-up">
+      <div class="px-6 py-4 border-b border-blue-100 flex items-center justify-between bg-brand-blue-soft/70">
         <div>
-          <h2 id="postModalTitle" class="text-lg font-extrabold text-brand-ink">Ask for Help</h2>
-          <p class="text-xs text-brand-muted">Your request will appear on the public board for everyone to see.</p>
+          <h2 id="postModalTitle" class="text-lg font-extrabold text-brand-blue-navy">Ask for Career Support</h2>
+          <p class="text-xs text-brand-muted">For internship (stage) and job search support only.</p>
         </div>
-        <button id="btnClosePost" type="button" class="p-2 rounded-xl text-stone-500 hover:bg-stone-200/60 hover:text-brand-ink transition" aria-label="Close modal">
+        <button id="btnClosePost" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-blue-100 hover:text-brand-blue-navy transition" aria-label="Close modal">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <form id="postForm" class="p-6 space-y-4 overflow-y-auto">
+        <!-- Scope notice -->
+        <div class="flex items-start gap-2.5 bg-brand-blue-soft border border-blue-200/80 rounded-2xl p-3 text-xs text-brand-blue-navy">
+          <i data-lucide="shield-check" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5"></i>
+          <span><strong>Scope rule:</strong> Requests must be professional social support to help you find an <strong>internship (stage)</strong> or a <strong>job (emploi)</strong> — e.g., referrals, CV reviews, mock interviews, or leads.</span>
+        </div>
+
+        <!-- Opportunity Type -->
         <div>
-          <label for="reqTitle" class="block text-xs font-semibold text-brand-ink uppercase tracking-wide mb-1.5">What do you need help with? *</label>
-          <input id="reqTitle" type="text" required maxlength="90" placeholder="e.g., Need help carrying a washing machine up 2 floors" class="w-full px-3.5 py-2.5 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal" />
+          <span class="block text-xs font-semibold text-brand-blue-navy uppercase tracking-wide mb-1.5">What are you looking for? *</span>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="reqType" value="internship" checked class="peer sr-only" />
+              <div class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-blue-200 bg-white text-sm font-semibold text-brand-muted peer-checked:border-brand-blue peer-checked:bg-brand-blue-soft peer-checked:text-brand-blue transition">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                <span>Internship (Stage)</span>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="reqType" value="job" class="peer sr-only" />
+              <div class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-blue-200 bg-white text-sm font-semibold text-brand-muted peer-checked:border-brand-blue peer-checked:bg-brand-blue-soft peer-checked:text-brand-blue transition">
+                <i data-lucide="briefcase" class="w-4 h-4"></i>
+                <span>Job (Emploi)</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label for="reqTitle" class="block text-xs font-semibold text-brand-blue-navy uppercase tracking-wide mb-1.5">Request Title *</label>
+          <input id="reqTitle" type="text" required maxlength="95" placeholder="e.g., Looking for a PFE internship referral in Full-Stack Dev" class="w-full px-3.5 py-2.5 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue" />
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3.5">
           <div>
-            <label for="reqCategory" class="block text-xs font-semibold text-brand-ink uppercase tracking-wide mb-1.5">Category *</label>
-            <select id="reqCategory" required class="w-full px-3.5 py-2.5 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal"></select>
+            <label for="reqCategory" class="block text-xs font-semibold text-brand-blue-navy uppercase tracking-wide mb-1.5">Type of Support Needed *</label>
+            <select id="reqCategory" required class="w-full px-3.5 py-2.5 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue"></select>
           </div>
           <div>
-            <label for="reqUrgency" class="block text-xs font-semibold text-brand-ink uppercase tracking-wide mb-1.5">Urgency *</label>
-            <select id="reqUrgency" required class="w-full px-3.5 py-2.5 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal">
-              <option value="urgent">Urgent · Today</option>
-              <option value="soon" selected>This week</option>
+            <label for="reqUrgency" class="block text-xs font-semibold text-brand-blue-navy uppercase tracking-wide mb-1.5">Timeline / Urgency *</label>
+            <select id="reqUrgency" required class="w-full px-3.5 py-2.5 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue">
+              <option value="urgent">Urgent · Starting soon</option>
+              <option value="soon" selected>This month</option>
               <option value="flexible">Flexible</option>
             </select>
           </div>
         </div>
 
         <div>
-          <label for="reqDesc" class="block text-xs font-semibold text-brand-ink uppercase tracking-wide mb-1.5">Details *</label>
-          <textarea id="reqDesc" required rows="3" maxlength="500" placeholder="Share when, where, and any helpful context so neighbors know how to pitch in..." class="w-full px-3.5 py-2.5 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal resize-none"></textarea>
+          <label for="reqDesc" class="block text-xs font-semibold text-brand-blue-navy uppercase tracking-wide mb-1.5">Your Background &amp; How People Can Help *</label>
+          <textarea id="reqDesc" required rows="3" maxlength="550" placeholder="Share your field, key skills, availability, and what kind of support (referral, CV feedback, lead, mock interview) would help most..." class="w-full px-3.5 py-2.5 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue resize-none"></textarea>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3.5">
           <div id="reqNameWrap">
-            <label for="reqName" class="block text-xs font-semibold text-brand-ink uppercase tracking-wide mb-1.5">Your Name *</label>
-            <input id="reqName" type="text" required maxlength="50" placeholder="e.g., Youssef B." class="w-full px-3.5 py-2.5 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal" />
+            <label for="reqName" class="block text-xs font-semibold text-brand-blue-navy uppercase tracking-wide mb-1.5">Your Name *</label>
+            <input id="reqName" type="text" required maxlength="50" placeholder="e.g., Youssef B." class="w-full px-3.5 py-2.5 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue" />
           </div>
           <div>
-            <label for="reqLocation" class="block text-xs font-semibold text-brand-ink uppercase tracking-wide mb-1.5">Neighborhood / City *</label>
-            <input id="reqLocation" type="text" required maxlength="60" placeholder="e.g., Maarif, Casablanca" class="w-full px-3.5 py-2.5 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal" />
+            <label for="reqLocation" class="block text-xs font-semibold text-brand-blue-navy uppercase tracking-wide mb-1.5">City / Remote *</label>
+            <input id="reqLocation" type="text" required maxlength="60" placeholder="e.g., Casablanca / Remote" class="w-full px-3.5 py-2.5 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue" />
           </div>
         </div>
 
-        <div class="bg-brand-teal-light/40 border border-brand-teal/20 rounded-2xl p-4 space-y-3">
-          <div class="text-xs font-bold text-brand-teal-dark flex items-center gap-1.5">
-            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+        <div class="bg-brand-blue-soft/70 border border-blue-200/70 rounded-2xl p-4 space-y-3">
+          <div class="text-xs font-bold text-brand-blue-navy flex items-center gap-1.5">
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-blue"></i>
             <span>How should helpers contact you?</span>
           </div>
           <div class="grid sm:grid-cols-2 gap-3">
             <div>
-              <label for="reqContactMethod" class="block text-[11px] font-semibold text-brand-ink mb-1">Preferred Method *</label>
-              <select id="reqContactMethod" class="w-full px-3 py-2 text-sm bg-white border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal">
-                <option value="whatsapp">WhatsApp / Phone</option>
+              <label for="reqContactMethod" class="block text-[11px] font-semibold text-brand-blue-navy mb-1">Preferred Method *</label>
+              <select id="reqContactMethod" class="w-full px-3 py-2 text-sm bg-white border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue">
+                <option value="linkedin">LinkedIn / Portfolio</option>
                 <option value="email">Email</option>
+                <option value="whatsapp">WhatsApp / Phone</option>
                 <option value="inapp">In-app message only</option>
               </select>
             </div>
             <div id="contactValueWrap">
-              <label id="reqContactLabel" for="reqContactValue" class="block text-[11px] font-semibold text-brand-ink mb-1">Phone / WhatsApp Number *</label>
-              <input id="reqContactValue" type="text" maxlength="80" placeholder="+212 6XX XX XX XX" class="w-full px-3 py-2 text-sm bg-white border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal" />
+              <label id="reqContactLabel" for="reqContactValue" class="block text-[11px] font-semibold text-brand-blue-navy mb-1">LinkedIn Profile URL *</label>
+              <input id="reqContactValue" type="text" maxlength="120" placeholder="https://linkedin.com/in/yourname" class="w-full px-3 py-2 text-sm bg-white border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue" />
             </div>
           </div>
         </div>
 
         <div id="postFormError" class="hidden text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></div>
 
-        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-stone-100">
-          <button id="btnCancelPost" type="button" class="px-4 py-2.5 text-sm font-semibold text-brand-muted hover:text-brand-ink rounded-xl hover:bg-stone-100 transition">Cancel</button>
-          <button id="btnSubmitPost" type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold bg-brand-terra hover:bg-brand-terra-dark text-white rounded-xl shadow-sm transition">
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-blue-50">
+          <button id="btnCancelPost" type="button" class="px-4 py-2.5 text-sm font-semibold text-brand-muted hover:text-brand-blue-navy rounded-xl hover:bg-blue-50 transition">Cancel</button>
+          <button id="btnSubmitPost" type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold bg-brand-blue hover:bg-brand-blue-hover text-white rounded-xl shadow-sm transition">
             <i data-lucide="send" class="w-4 h-4"></i>
             <span>Publish Request</span>
           </button>
@@ -469,15 +521,15 @@
 
   <!-- MODAL: Contact Requester / View Request Details -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-stone-200 overflow-hidden max-h-[92vh] flex flex-col animate-fade-up">
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-blue-100 overflow-hidden max-h-[92vh] flex flex-col animate-fade-up">
       <!-- Header -->
-      <div class="px-6 py-4 border-b border-stone-100 flex items-start justify-between gap-4 bg-brand-sand/70">
+      <div class="px-6 py-4 border-b border-blue-100 flex items-start justify-between gap-4 bg-brand-blue-soft/70">
         <div class="space-y-1.5 min-w-0">
           <div id="detailBadges" class="flex flex-wrap items-center gap-1.5"></div>
-          <h2 id="detailTitle" class="text-lg sm:text-xl font-extrabold text-brand-ink leading-snug"></h2>
+          <h2 id="detailTitle" class="text-lg sm:text-xl font-extrabold text-brand-blue-navy leading-snug"></h2>
           <div id="detailMeta" class="text-xs text-brand-muted flex flex-wrap items-center gap-x-3 gap-y-1"></div>
         </div>
-        <button id="btnCloseDetail" type="button" class="p-2 rounded-xl text-stone-500 hover:bg-stone-200/60 hover:text-brand-ink transition shrink-0" aria-label="Close modal">
+        <button id="btnCloseDetail" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-blue-100 hover:text-brand-blue-navy transition shrink-0" aria-label="Close modal">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -488,46 +540,46 @@
         <p id="detailDesc" class="text-sm sm:text-[15px] text-brand-ink leading-relaxed whitespace-pre-line"></p>
 
         <!-- Direct Contact Card -->
-        <div class="rounded-2xl border border-brand-teal/25 bg-brand-teal-light/30 p-4 space-y-3">
+        <div class="rounded-2xl border border-blue-200 bg-brand-blue-soft/60 p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-brand-teal-dark flex items-center gap-1.5">
-              <i data-lucide="contact-round" class="w-4 h-4"></i>
+            <h3 class="text-sm font-bold text-brand-blue-navy flex items-center gap-1.5">
+              <i data-lucide="contact-round" class="w-4 h-4 text-brand-blue"></i>
               <span>Contact <span id="detailAuthorName"></span></span>
             </h3>
-            <span id="detailContactTypeBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-brand-teal-dark border border-brand-teal/20"></span>
+            <span id="detailContactTypeBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-brand-blue border border-blue-200"></span>
           </div>
           <div id="detailContactDirect" class="flex flex-wrap items-center gap-2"></div>
         </div>
 
         <!-- Owner Actions (only if user posted it) -->
-        <div id="ownerActionsBar" class="hidden flex-wrap items-center justify-between gap-3 rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3">
-          <span class="text-xs font-semibold text-amber-900">You posted this request</span>
+        <div id="ownerActionsBar" class="hidden flex-wrap items-center justify-between gap-3 rounded-2xl bg-blue-50 border border-blue-200 px-4 py-3">
+          <span class="text-xs font-semibold text-brand-blue-navy">You posted this request</span>
           <div class="flex items-center gap-2">
-            <button id="btnToggleStatus" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-brand-teal text-white hover:bg-brand-teal-dark transition"></button>
+            <button id="btnToggleStatus" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-brand-blue text-white hover:bg-brand-blue-hover transition"></button>
             <button id="btnDeleteRequest" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-red-600 border border-red-200 hover:bg-red-50 transition">Delete</button>
           </div>
         </div>
 
-        <!-- Send Help Offer Form -->
-        <div id="offerFormSection" class="rounded-2xl border border-stone-200 bg-white p-4 space-y-3">
-          <h3 class="text-sm font-bold text-brand-ink flex items-center gap-1.5">
-            <i data-lucide="hand-heart" class="w-4 h-4 text-brand-terra"></i>
-            <span>Offer to Help (Send a Message)</span>
+        <!-- Send Support Offer Form -->
+        <div id="offerFormSection" class="rounded-2xl border border-blue-100 bg-white p-4 space-y-3">
+          <h3 class="text-sm font-bold text-brand-blue-navy flex items-center gap-1.5">
+            <i data-lucide="handshake" class="w-4 h-4 text-brand-blue"></i>
+            <span>Offer Support (Referral, Review, Lead, or Advice)</span>
           </h3>
-          <div id="offerLoginPrompt" class="hidden rounded-xl bg-brand-sand border border-stone-200 p-3.5 flex flex-wrap items-center justify-between gap-3">
-            <span class="text-xs font-medium text-brand-ink">Sign in to leave a comment or offer to help.</span>
-            <button id="btnOfferSignIn" type="button" class="px-3.5 py-1.5 text-xs font-semibold bg-brand-teal hover:bg-brand-teal-dark text-white rounded-lg transition">Sign In / Sign Up</button>
+          <div id="offerLoginPrompt" class="hidden rounded-xl bg-brand-blue-soft border border-blue-200 p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-medium text-brand-blue-navy">Sign in to leave a comment or offer career support.</span>
+            <button id="btnOfferSignIn" type="button" class="px-3.5 py-1.5 text-xs font-semibold bg-brand-blue hover:bg-brand-blue-hover text-white rounded-lg transition">Sign In / Sign Up</button>
           </div>
           <form id="offerForm" class="space-y-3">
             <div class="grid sm:grid-cols-2 gap-3">
-              <input id="offerName" type="text" required maxlength="50" placeholder="Your name *" class="w-full px-3.5 py-2 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal" />
-              <input id="offerContact" type="text" required maxlength="80" placeholder="Your phone, WhatsApp, or email *" class="w-full px-3.5 py-2 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal" />
+              <input id="offerName" type="text" required maxlength="50" placeholder="Your name *" class="w-full px-3.5 py-2 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue" />
+              <input id="offerContact" type="text" required maxlength="100" placeholder="Your LinkedIn, email, or WhatsApp *" class="w-full px-3.5 py-2 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue" />
             </div>
-            <textarea id="offerMessage" required rows="2" maxlength="400" placeholder="Write a short message (e.g., I'm free Saturday morning and have a car!) *" class="w-full px-3.5 py-2 text-sm bg-brand-sand border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-teal/30 focus:border-brand-teal resize-none"></textarea>
+            <textarea id="offerMessage" required rows="2" maxlength="400" placeholder="Share how you can help (e.g., My team is hiring a PFE intern — send me your CV!) *" class="w-full px-3.5 py-2 text-sm bg-brand-canvas border border-blue-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue/25 focus:border-brand-blue resize-none"></textarea>
             <div class="flex justify-end">
-              <button id="btnSubmitOffer" type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold bg-brand-teal hover:bg-brand-teal-dark text-white rounded-xl transition">
+              <button id="btnSubmitOffer" type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold bg-brand-blue hover:bg-brand-blue-hover text-white rounded-xl transition">
                 <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                <span>Send Help Offer</span>
+                <span>Send Offer</span>
               </button>
             </div>
           </form>
@@ -536,7 +588,7 @@
         <!-- Existing Offers Thread -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-brand-ink">Community Offers</h3>
+            <h3 class="text-sm font-bold text-brand-blue-navy">Community Support Offers</h3>
             <span id="detailOffersCount" class="text-xs font-semibold text-brand-muted">0 responses</span>
           </div>
           <div id="detailOffersList" class="space-y-2.5"></div>
@@ -547,26 +599,26 @@
 
   <!-- MODAL: Confirm Delete -->
   <div id="confirmModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
-    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-stone-200 p-6 space-y-4 animate-fade-up">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-blue-100 p-6 space-y-4 animate-fade-up">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
           <i data-lucide="trash-2" class="w-5 h-5"></i>
         </div>
         <div>
-          <h3 class="font-bold text-brand-ink">Delete this request?</h3>
+          <h3 class="font-bold text-brand-blue-navy">Delete this request?</h3>
           <p class="text-xs text-brand-muted">It will be removed from the public board immediately.</p>
         </div>
       </div>
       <div class="flex items-center justify-end gap-2 pt-1">
-        <button id="btnCancelDelete" type="button" class="px-4 py-2 text-sm font-semibold text-brand-muted hover:text-brand-ink rounded-xl hover:bg-stone-100">Cancel</button>
+        <button id="btnCancelDelete" type="button" class="px-4 py-2 text-sm font-semibold text-brand-muted hover:text-brand-blue-navy rounded-xl hover:bg-blue-50">Cancel</button>
         <button id="btnConfirmDelete" type="button" class="px-4 py-2 text-sm font-semibold bg-red-600 hover:bg-red-700 text-white rounded-xl">Yes, delete</button>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] bg-brand-ink text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 max-w-[90vw]">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] bg-brand-blue-navy text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 max-w-[90vw]">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-300 shrink-0"></i>
     <span id="toastText"></span>
   </div>
 
