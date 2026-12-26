@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aji nt3awno · EMI</title>
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#12302b;--soft:#55706a;--main:#0b6b57;--sun:#f2b632;--line:#cbd9d4}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1d1a;--card:#172a26;--ink:#e8f2ef;--soft:#9db6af;--main:#3fbf9f;--line:#2c453f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:#0b6b57;color:#fff;padding:28px 16px;border-bottom:6px solid var(--sun)}
+.wrap{max-width:1080px;margin:auto}h1{margin:0;font-size:clamp(2rem,8vw,3.5rem);line-height:1.1}
+main{padding:16px;display:grid;gap:20px;align-items:start}
+@media(min-width:800px){main{grid-template-columns:340px 1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+input,select,textarea,button{font:inherit;width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:10px}
+button,.btn{background:var(--sun);color:#12302b;border:0;font-weight:700;cursor:pointer}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;text-decoration:none;margin-right:8px}
+#list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+article{overflow-wrap:anywhere}article h3{margin:4px 0}small{color:var(--soft)}article p{white-space:pre-wrap}
+article button{width:auto;margin:8px 0 0;padding:9px 16px}[hidden]{display:none!important}
+</style></head><body>
+<header><div class="wrap"><h1>Aji nt3awno</h1>Demandez un coup de main à la communauté EMI.</div></header>
+<main class="wrap">
+ <section>
+  <form id="login" class="box" hidden><h2>Se connecter</h2>
+   <input id="email" type="email" required placeholder="Votre email EMI"><button>Recevoir le lien</button></form>
+  <form id="post" class="box" hidden><h2>J’ai besoin d’aide</h2>
+   <input name="name" required maxlength="60" placeholder="Votre nom et promo">
+   <input name="title" required maxlength="100" placeholder="Besoin en une phrase">
+   <select name="category"><option>Études</option><option>Logement</option><option>Transport</option><option>Matériel</option><option>Stage</option><option>Autre</option></select>
+   <textarea name="details" rows="4" maxlength="800" placeholder="Détails"></textarea>
+   <input name="contact" required maxlength="80" placeholder="WhatsApp (06…) ou email">
+   <button>Publier</button></form>
+  <p id="msg" role="status"></p>
+ </section>
+ <section><input id="q" placeholder="Rechercher" aria-label="Rechercher"><div id="list"></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
